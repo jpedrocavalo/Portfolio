@@ -54,4 +54,23 @@ window.COLORIST = [
       './colorist/makingof-julia/15.jpg',
     ],
   },
+  {
+    title: 'Wedding Trailer',
+    year: '2026',
+    cover: './colorist/Wedding-trailer/capa.jpg',
+    photos: [
+      './colorist/Wedding-trailer/01.jpg',
+      './colorist/Wedding-trailer/02.jpg',
+      './colorist/Wedding-trailer/03.jpg',
+      './colorist/Wedding-trailer/04.jpg',
+      './colorist/Wedding-trailer/05.jpg',
+      './colorist/Wedding-trailer/06.jpg',
+      './colorist/Wedding-trailer/07.jpg',
+      './colorist/Wedding-trailer/08.jpg',
+      './colorist/Wedding-trailer/09.jpg',
+      './colorist/Wedding-trailer/10.jpg',
+      './colorist/Wedding-trailer/11.jpg',
+      './colorist/Wedding-trailer/12.jpg',
+    ],
+  },
 ];

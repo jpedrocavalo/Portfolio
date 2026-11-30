@@ -29,3 +29,6 @@ project/colorist/**/*.png
 docs/crm-servicos.md
 docs/crm-progresso.md
 docs/crm/dados-reais/
+
+# Stills originais do Resolve (pesados): o site usa os 01.jpg, 02.jpg... convertidos
+project/colorist/**/Still *.jpg
