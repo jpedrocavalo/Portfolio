@@ -11,7 +11,7 @@
    description = texto do modal. Use \n pra quebrar linha.
    grupo       = seção da página short-form.html, na ordem:
                    'pgprime'   → Grupo PG Prime
-                   'talking'   → Talking-Heads
+                   'talking'   → Talking-Head Comercial
                    'conteudos' → Conteúdos (também é onde cai quem não tem grupo)
 
    ── CAPA (opcional) ──

@@ -65,7 +65,7 @@ const SHORTFORM = (window.SHORTFORM || []).filter((v) => !v.hidden);
 // Seção sem nenhum vídeo no ar não aparece.
 const GRUPOS = [
   { id: 'pgprime',   nome: 'Grupo PG Prime' },
-  { id: 'talking',   nome: 'Talking-Heads' },
+  { id: 'talking',   nome: { pt: 'Talking-Head Comercial', en: 'Commercial Talking-Head' } },
   { id: 'conteudos', nome: { pt: 'Conteúdos', en: 'Content' } },
 ];
 const grupoDe = (item) => (GRUPOS.some((g) => g.id === item.grupo) ? item.grupo : 'conteudos');
