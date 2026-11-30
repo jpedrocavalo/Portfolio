@@ -62,8 +62,8 @@ window.VIDEOS = [
     title: '1 ano do Posto cobé',
     year: '2026',
     // Sem categoria: no card aparece só o ano
-    streamId: 'c82d9404bda12fe0d3041c1686eab8a3',
-    youtubeId: '',
+    streamId: '',
+    youtubeId: 'Y-VhAgLrrvg',
     // Capa própria (original em 4K em capas/Postocobe.jpg, 2 MB; esta é
     // a versão leve pra web). Ganha do frame do Cloudflare.
     poster: './capas/posto-cobe.jpg',
@@ -82,7 +82,7 @@ window.VIDEOS = [
       before: './color/Antes-Makingofjulia.png',
       after:  './color/Depois-Makingofjulia.png',
       nodes:  './color/Node-Makingofjulia.png',
-      breakdown: { streamId: '2df617c38b8b272b27ad0b565ef72e7a' },
+      breakdown: { youtubeId: 'D1rRKy5JePI' },
     },
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
@@ -129,7 +129,7 @@ window.VIDEOS = [
         name: 'VCF PowerGrade V02',
         url: 'https://vincentcolorfilm.com/products/vcf-powergrade-v02',
       },
-      breakdown: { streamId: 'f0a000100232ad45614997b60eafa9e8' },
+      breakdown: { youtubeId: 'XyllHy_dS2M' },
     },
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
