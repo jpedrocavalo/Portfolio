@@ -166,6 +166,7 @@ function ContactCta({ lang, isMobile }) {
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <PillButton href="https://wa.me/5584988370946" filled>WhatsApp <span>↗</span></PillButton>
           <PillButton href="https://mail.google.com/mail/?view=cm&fs=1&to=jotapfilms@gmail.com">jotapfilms@gmail.com <span>↗</span></PillButton>
+          <PillButton href="https://www.instagram.com/jotapfilms/">Instagram <span>↗</span></PillButton>
         </div>
         <div style={TH.label}>{t.openFor}</div>
       </div>
@@ -183,6 +184,11 @@ function SiteFooter({ lang, colorist }) {
       ...TH.label,
     }}>
       <span style={{ color: CH_P.fg, fontWeight: 600 }}>{colorist ? 'Jotap Colorist' : 'Jotap Films'}<sup style={{ fontSize: 7, marginLeft: 1 }}>®</sup></span>
+      <a href="https://www.instagram.com/jotapfilms/" target="_blank" rel="noopener noreferrer"
+        style={{ color: 'inherit', textDecoration: 'none' }}
+        onMouseEnter={(e) => (e.currentTarget.style.color = CH_P.fg)}
+        onMouseLeave={(e) => (e.currentTarget.style.color = 'inherit')}
+      >Instagram ↗</a>
       <span>{t.rightsReserved}</span>
     </footer>
   );
