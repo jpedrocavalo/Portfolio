@@ -73,7 +73,7 @@ window.VIDEOS = [
     title: 'Making Of da Noiva - Júlia e Ícaro',
     year: '2026',
     category: 'Making of',
-    streamId: 'a73d0f00fad3bf5f9a6d5b28fb522b00',
+    streamId: '',
     youtubeId: '9MD8pAtQXoU',
     // Capa própria (original em heroes/Thumb Making of.png, 3,5 MB;
     // esta é a versão leve pra web)
@@ -119,7 +119,7 @@ window.VIDEOS = [
     title: 'Aftermovie - Guará e Graziele',
     year: '2026',
     category: 'Wedding film',
-    streamId: '9e9771ce9e088a4aa0f8ae636945b9eb',
+    streamId: '',
     youtubeId: 'uMAAN81NUl4',
     color: {
       before: './color/Antes-CasamentoGrazi.png',
@@ -168,7 +168,7 @@ window.VIDEOS = [
     title: 'Formatura da Gio',
     year: '2026',
     category: 'Graduation film',
-    streamId: 'e18e064a56ced6553e0ec220def58618',
+    streamId: '',
     youtubeId: 'i2zMYQGhsQU',
     // Só no "Ver tudo": a home fica com 6.
     featured: false,
@@ -199,7 +199,7 @@ window.VIDEOS = [
     title: 'São Julhão do Riachuelo Contact Center',
     year: '2026',
     category: 'Aftermovie',
-    streamId: 'fd615f2e70246c9f3922cfcf86b58086',
+    streamId: '',
     youtubeId: 'KyalhB1Udh4',
     // Fora do ar. Tire esta linha pra voltar.
     hidden: true,
@@ -209,7 +209,7 @@ window.VIDEOS = [
     title: 'Pre Wedding Thaynara e Ruan',
     year: '2026',
     category: 'Pre Wedding Session',
-    streamId: '44d487d915c51a3b1dd41d3d9ee425cc',
+    streamId: '',
     youtubeId: 'IzkRaAMCK7E',
     // Só no "Ver tudo": a home fica com 6.
     featured: false,
@@ -219,7 +219,7 @@ window.VIDEOS = [
     title: 'Corte Pastor Edson - Igreja ADPAZ',
     year: '2026',
     category: 'Corte',
-    streamId: '91bd705f3afb67bbe3940b1c89725477',
+    streamId: '',
     youtubeId: 'tXvVcFDQ8v0',
     // Fora do ar. Tire esta linha pra voltar (ao "Ver tudo").
     hidden: true,

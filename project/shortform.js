@@ -45,7 +45,7 @@ window.SHORTFORM = [
     title: 'Formatura da Gio',
     subtitle: 'Frame Company',
     year: '2026',
-    streamId: 'e18e064a56ced6553e0ec220def58618',
+    streamId: '',
     youtubeId: 'i2zMYQGhsQU',
     // Fora do ar. Tire esta linha pra voltar.
     hidden: true,
@@ -65,7 +65,7 @@ window.SHORTFORM = [
     title: 'Reels Test',
     subtitle: 'Material do Lucas haither',
     year: '2026',
-    streamId: 'd2d30e79ee9d8525478731dafb5c2250',
+    streamId: '',
     youtubeId: 'OS2igPCMd6Y',
     color: {
       before: './color/Antes-ReelsLucas.png',
