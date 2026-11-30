@@ -60,6 +60,16 @@ const FONTS = TH.fonts;
 // hidden: true tira o vídeo do ar sem apagar os dados dele
 const SHORTFORM = (window.SHORTFORM || []).filter((v) => !v.hidden);
 
+// Seções da página, nesta ordem. O campo `grupo` de cada item (shortform.js)
+// escolhe a seção; sem grupo (ou com um desconhecido) cai em Conteúdos.
+// Seção sem nenhum vídeo no ar não aparece.
+const GRUPOS = [
+  { id: 'pgprime',   nome: 'Grupo PG Prime' },
+  { id: 'talking',   nome: 'Talking-Heads' },
+  { id: 'conteudos', nome: { pt: 'Conteúdos', en: 'Content' } },
+];
+const grupoDe = (item) => (GRUPOS.some((g) => g.id === item.grupo) ? item.grupo : 'conteudos');
+
 function App() {
   const [openIndex, setOpenIndex] = useState(null);
   const isMobile = window.useIsMobile();
@@ -104,18 +114,34 @@ function App() {
         </div>
       </section>
 
-      {/* Grid — cards 9:16 com as 3 linhas de legenda do SfCard */}
-      <section style={{ padding: isMobile ? '0 20px 64px' : '0 40px 96px' }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(240px, 1fr))',
-          gap: isMobile ? 12 : 24,
-        }}>
-          {SHORTFORM.map((item, i) => (
-            <SfCard key={i} item={item} index={i} onOpen={setOpenIndex} width="100%" still lang={lang} />
-          ))}
-        </div>
-      </section>
+      {/* Uma seção por grupo — cards 9:16 com as 3 linhas de legenda do SfCard.
+          O índice passado ao card é o da lista inteira, que é o que o modal usa. */}
+      {GRUPOS.map((g) => {
+        const itens = SHORTFORM.map((item, i) => ({ item, i })).filter(({ item }) => grupoDe(item) === g.id);
+        if (!itens.length) return null;
+        const nome = typeof g.nome === 'string' ? g.nome : (g.nome[lang] || g.nome.pt);
+        return (
+          <section key={g.id} style={{ padding: isMobile ? '0 20px 56px' : '0 40px 88px' }}>
+            <div style={{
+              display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16,
+              borderTop: `1px solid ${PALETTE.line}`,
+              paddingTop: isMobile ? 16 : 20, marginBottom: isMobile ? 20 : 28,
+            }}>
+              <h2 style={{ ...TH.heading(isMobile ? 26 : 'clamp(28px, 2.6vw, 40px)'), margin: 0 }}>{nome}</h2>
+              <span style={{ ...TH.label }}>{String(itens.length).padStart(2, '0')}</span>
+            </div>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(240px, 1fr))',
+              gap: isMobile ? 12 : 24,
+            }}>
+              {itens.map(({ item, i }) => (
+                <SfCard key={i} item={item} index={i} onOpen={setOpenIndex} width="100%" still lang={lang} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
 
       {/* Modal estilo Instagram — vídeo 9:16 à esquerda, texto à direita */}
       {ShortformModal && (

@@ -9,6 +9,10 @@
    youtubeId   = ID do vídeo/Short no YouTube
    subtitle    = linha curta (cliente · contexto)
    description = texto do modal. Use \n pra quebrar linha.
+   grupo       = seção da página short-form.html, na ordem:
+                   'pgprime'   → Grupo PG Prime
+                   'talking'   → Talking-Heads
+                   'conteudos' → Conteúdos (também é onde cai quem não tem grupo)
 
    ── CAPA (opcional) ──
    Padrão: vem do YouTube, mesmo tocando pelo Cloudflare.
@@ -33,6 +37,7 @@
 window.SHORTFORM = [
   {
     title: 'Stand da Altrum',
+    grupo: 'conteudos',
     subtitle: 'COBRAC · Frame Company',
     year: '2026',
     streamId: '',
@@ -43,6 +48,7 @@ window.SHORTFORM = [
   },
   {
     title: 'Formatura da Gio',
+    grupo: 'conteudos',
     subtitle: 'Frame Company',
     year: '2026',
     streamId: '',
@@ -63,6 +69,7 @@ window.SHORTFORM = [
   },
   {
     title: 'Reels Test',
+    grupo: 'conteudos',
     subtitle: 'Material do Lucas haither',
     year: '2026',
     streamId: '',
@@ -78,9 +85,9 @@ window.SHORTFORM = [
     },
     description: 'Material do Lucas haither.',
   },
-  { year: '2026', streamId: 'f4bf4cb3efd3de240ce415406da19362' },
-  { year: '2026', streamId: 'db0e90813f1621573992b5f2b6ccd760' },
-  { year: '2026', streamId: 'fb24d8ead762f8e9cdf62884bd164763' },
-  { year: '2026', streamId: '72a7083b07ac9d07dc6ccb0cdb9768ac' },
-  { year: '2026', streamId: '45df435cc02dda196a162520fed581da' },
+  { year: '2026', grupo: 'conteudos', streamId: 'f4bf4cb3efd3de240ce415406da19362' },
+  { year: '2026', grupo: 'talking', streamId: 'db0e90813f1621573992b5f2b6ccd760' },
+  { year: '2026', grupo: 'talking', streamId: 'fb24d8ead762f8e9cdf62884bd164763' },
+  { year: '2026', grupo: 'talking', streamId: '72a7083b07ac9d07dc6ccb0cdb9768ac' },
+  { year: '2026', grupo: 'pgprime', streamId: '45df435cc02dda196a162520fed581da' },
 ];
