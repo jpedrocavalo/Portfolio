@@ -116,7 +116,7 @@ window.SHORTFORM = [
   { year: '2026', grupo: 'pgprime', streamId: '06980709bd3e99ec1bb9597294b17e24', youtubeId: 'j4JPmV8W3NQ', thumbFrom: 'youtube' }, // Algoritmo
   { year: '2026', grupo: 'pgprime', streamId: '9bd1e4d9579ed0951d1e25bda14beb87', youtubeId: '7e1puR2MxqA', thumbFrom: 'youtube' }, // 0511 noite
   // Novos (01/12/2026)
-  { title: 'Mauricio - Palestra', subtitle: 'COBRAC · Frame Company', year: '2026', grupo: 'conteudos', streamId: '6c346906243f00ed82fc4df19c11a8bc', youtubeId: 'pFfIUTCkhs0', thumbFrom: 'youtube' },
-  { title: 'Guilherme - Palestra', subtitle: 'COBRAC · Frame Company', year: '2026', grupo: 'conteudos', streamId: 'eb559967d9feae1525fd50f0a570a5af', youtubeId: 'OQn7O94kTWY', thumbFrom: 'youtube' },
-  { title: 'Gymga', year: '2026', grupo: 'conteudos', streamId: 'acef6b7e89ef36bb9936f35aa3107598', youtubeId: '_BDD0PH_GsA', thumbFrom: 'youtube' },
+  { hidden: true, title: 'Mauricio - Palestra', subtitle: 'COBRAC · Frame Company', year: '2026', grupo: 'conteudos', streamId: '6c346906243f00ed82fc4df19c11a8bc', youtubeId: 'pFfIUTCkhs0', thumbFrom: 'youtube' },
+  { hidden: true, title: 'Guilherme - Palestra', subtitle: 'COBRAC · Frame Company', year: '2026', grupo: 'conteudos', streamId: 'eb559967d9feae1525fd50f0a570a5af', youtubeId: 'OQn7O94kTWY', thumbFrom: 'youtube' },
+  { hidden: true, title: 'Gymga', year: '2026', grupo: 'conteudos', streamId: 'acef6b7e89ef36bb9936f35aa3107598', youtubeId: '_BDD0PH_GsA', thumbFrom: 'youtube' },
 ];
