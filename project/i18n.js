@@ -393,6 +393,7 @@ const TEXTOS_EN = {
   'Material do Lucas haither':            "Lucas haither's footage",
   'Material do Lucas haither.':           "Lucas haither's footage.",
   'Edição e finalização para Vic Filmes.': 'Editing and finishing for Vic Filmes.',
+  'Edição e finalização para Capítulos Films.': 'Editing and finishing for Capítulos Films.',
 };
 
 // Devolve o texto no idioma pedido. PT passa direto; EN procura no

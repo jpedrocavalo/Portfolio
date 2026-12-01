@@ -150,7 +150,7 @@ window.VIDEOS = [
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
-    title: 'Trailer Casamento',
+    title: 'Trailer Casamento - Beatriz e Erick',
     year: '2026',
     category: 'Wedding film',
     streamId: 'dd5aa4e199077986fe1f303cf2599cbe',
@@ -161,7 +161,7 @@ window.VIDEOS = [
       after:  './color/Depois-Trailercasamento.jpg',
       breakdown: { streamId: 'c06cabdc4557b5ef5acf4bf2a1f14974', youtubeId: 'd9m5OHT22cw' },
     },
-    description: '',
+    description: 'Edição e finalização para Capítulos Films.',
   },
   {
     title: 'Prof. Gilberto',
@@ -280,7 +280,7 @@ window.VIDEOS = [
       nodes:  './color/Node-XVSofia.png',
       breakdown: { streamId: '890db37ff74564f1311d460a2f31a074', youtubeId: 'mTbsDhtG5I8' },
     },
-    description: '',
+    description: 'Edição e finalização para Capítulos Films.',
   },
   {
     title: 'Batismo - Igreja ADPAZ',
