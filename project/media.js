@@ -20,10 +20,23 @@ window.hasMedia = function (item) {
   return !!(item && (item.streamId || item.youtubeId));
 };
 
+// ── QUAL FONTE GANHA QUANDO O VÍDEO TEM AS DUAS ─────────────────
+//   'stream'  → toca pelo Cloudflare (e usa a capa do Cloudflare)
+//   'youtube' → toca pelo YouTube (e usa a capa do YouTube)
+// Os vídeos do Cloudflare já têm o youtubeId preenchido (não listado).
+// Combinado: Cloudflare até 21/12/2026. Nesse dia troque para 'youtube'
+// e o site inteiro passa pro YouTube — dá pra apagar os streamId depois.
+window.FONTE_PREFERIDA = 'stream';
+
+function usaStream(item) {
+  if (!item.streamId) return false;
+  return !(window.FONTE_PREFERIDA === 'youtube' && item.youtubeId);
+}
+
 // De onde vem o vídeo: 'stream' | 'youtube' | null
 window.mediaSource = function (item) {
   if (!item) return null;
-  if (item.streamId) return 'stream';
+  if (usaStream(item)) return 'stream';
   if (item.youtubeId) return 'youtube';
   return null;
 };
@@ -65,10 +78,12 @@ window.mediaThumbChain = function (item) {
 
   if (item.poster) urls.push(item.poster);
 
-  const from = item.thumbFrom || window.THUMB_SOURCE;
+  // Enquanto o vídeo toca pelo Cloudflare, a capa também vem de lá
+  // (a não ser que o vídeo peça thumbFrom: 'youtube').
+  const from = item.thumbFrom || (usaStream(item) ? 'stream' : window.THUMB_SOURCE);
   if (from === 'youtube' && item.youtubeId) urls.push(ytThumb(item.youtubeId, 'maxresdefault'));
 
-  if (item.streamId) urls.push(cfThumb(item));
+  if (item.streamId && (usaStream(item) || from === 'stream')) urls.push(cfThumb(item));
 
   // Da melhor pra pior. Num vídeo recém-enviado o YouTube ainda não gerou
   // todos os tamanhos e devolve o placeholder cinza nos que faltam — daí
@@ -119,7 +134,7 @@ window.mediaPlayer = function (item, opts) {
   opts = opts || {};
   if (!item) return '';
 
-  if (item.streamId) {
+  if (usaStream(item)) {
     const p = new URLSearchParams({ controls: 'true' });
     if (opts.autoplay) { p.set('autoplay', 'true'); p.set('muted', 'true'); }
     // Mesma capa do card, pra não trocar de imagem antes do play.

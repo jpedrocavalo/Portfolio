@@ -148,7 +148,7 @@ window.VIDEOS = [
     year: '2026',
     category: 'Frame Company',
     streamId: '814ed84eea8f5df5116be4b4d104cf05',
-    youtubeId: '',
+    youtubeId: '', // FALTA subir no YouTube antes de 21/12 (só existe no Cloudflare)
     // Sem YouTube, a capa vem de um frame do Cloudflare. O primeiro
     // quadro é preto (fade in), então escolhemos um mais à frente.
     thumbTime: '15s',

@@ -85,9 +85,16 @@ window.SHORTFORM = [
     },
     description: 'Material do Lucas haither.',
   },
-  { year: '2026', grupo: 'conteudos', streamId: 'f4bf4cb3efd3de240ce415406da19362' },
-  { year: '2026', grupo: 'talking', streamId: 'db0e90813f1621573992b5f2b6ccd760' },
-  { year: '2026', grupo: 'talking', streamId: 'fb24d8ead762f8e9cdf62884bd164763' },
-  { year: '2026', grupo: 'talking', streamId: '72a7083b07ac9d07dc6ccb0cdb9768ac' },
-  { year: '2026', grupo: 'pgprime', streamId: '45df435cc02dda196a162520fed581da' },
+  // youtubeId = mesmo vídeo, não listado no YouTube (casado pela duração).
+  // Continua tocando pelo Cloudflare até a troca de 21/12 (FONTE_PREFERIDA em media.js).
+  { year: '2026', grupo: 'conteudos', streamId: 'f4bf4cb3efd3de240ce415406da19362', youtubeId: 'npFxcccuCi0' }, // Reels estúdio - composição e edição
+  { year: '2026', grupo: 'talking', streamId: 'db0e90813f1621573992b5f2b6ccd760', youtubeId: 'QAfAJfYf49o' },   // Dr. Gutembergh - Reels 3
+  { year: '2026', grupo: 'talking', streamId: 'fb24d8ead762f8e9cdf62884bd164763', youtubeId: 'UG0fLwisH_U' },   // Dr. Gutembergh - Reels 6
+  { year: '2026', grupo: 'talking', streamId: '72a7083b07ac9d07dc6ccb0cdb9768ac', youtubeId: 'bh26AsRRqlU' },   // Dr. Gutembergh - Reels 2
+  { year: '2026', grupo: 'pgprime', streamId: '45df435cc02dda196a162520fed581da', youtubeId: 'tVyhkeuP1NQ' },   // Black Week PG Prime - Haval H9
+  // Novos (01/12/2026): só no YouTube, não listados.
+  { year: '2026', grupo: 'conteudos', youtubeId: 'RYaLE3El7hs' }, // Reels estúdio - sobre som (prévia 2)
+  { year: '2026', grupo: 'talking', youtubeId: 'NbDRDCYnuKs' },   // Dr. Gutembergh - Reels 4
+  { year: '2026', grupo: 'talking', youtubeId: 'Vggrs5saY_4' },   // Dr. Gutembergh - Reels 4 (outra versão)
+  { year: '2026', grupo: 'talking', youtubeId: 'BRI0IcV7dqg' },   // Dr. Gutembergh - Reels 5
 ];
