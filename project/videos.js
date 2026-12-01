@@ -129,7 +129,6 @@ window.VIDEOS = [
     color: {
       before: './color/Antes-CasamentoGrazi.png',
       after:  './color/Depois-CasamentoGrazi.png',
-      nodes:  './color/Node-CasamentoGrazi.png',
       powergrade: {
         name: 'VCF PowerGrade V02',
         url: 'https://vincentcolorfilm.com/products/vcf-powergrade-v02',
@@ -156,6 +155,7 @@ window.VIDEOS = [
     streamId: 'dd5aa4e199077986fe1f303cf2599cbe',
     youtubeId: '8gt8Q8ZzfDk',
     thumbFrom: 'youtube',
+    poster: './capas/trailer-casamento.jpg', // capa = o Depois do color
     color: {
       before: './color/Antes-Trailercasamento.jpg',
       after:  './color/Depois-Trailercasamento.jpg',
@@ -274,6 +274,7 @@ window.VIDEOS = [
     youtubeId: 'DW40zTzVE4c',
     thumbFrom: 'youtube',
     featured: false, // visível no "Ver tudo"
+    poster: './capas/xv-sofia.jpg', // capa = o Depois do color
     color: {
       before: './color/Antes-XVSofia.jpg',
       after:  './color/Depois-XVSofia.jpg',
