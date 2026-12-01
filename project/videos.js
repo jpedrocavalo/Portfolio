@@ -62,8 +62,9 @@ window.VIDEOS = [
     title: '1 ano do Posto cobé',
     year: '2026',
     // Sem categoria: no card aparece só o ano
-    streamId: '',
+    streamId: 'c82d9404bda12fe0d3041c1686eab8a3',
     youtubeId: 'Y-VhAgLrrvg',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Capa própria (original em 4K em capas/Postocobe.jpg, 2 MB; esta é
     // a versão leve pra web). Ganha do frame do Cloudflare.
     poster: './capas/posto-cobe.jpg',
@@ -73,8 +74,9 @@ window.VIDEOS = [
     title: 'Making Of da Noiva - Júlia e Ícaro',
     year: '2026',
     category: 'Making of',
-    streamId: '',
+    streamId: 'a73d0f00fad3bf5f9a6d5b28fb522b00',
     youtubeId: '9MD8pAtQXoU',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Capa própria (original em heroes/Thumb Making of.png, 3,5 MB;
     // esta é a versão leve pra web)
     poster: './capas/makingof-julia.jpg',
@@ -82,7 +84,7 @@ window.VIDEOS = [
       before: './color/Antes-Makingofjulia.png',
       after:  './color/Depois-Makingofjulia.png',
       nodes:  './color/Node-Makingofjulia.png',
-      breakdown: { youtubeId: 'D1rRKy5JePI' },
+      breakdown: { streamId: '2df617c38b8b272b27ad0b565ef72e7a', youtubeId: 'D1rRKy5JePI' },
     },
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
@@ -119,8 +121,9 @@ window.VIDEOS = [
     title: 'Aftermovie - Guará e Graziele',
     year: '2026',
     category: 'Wedding film',
-    streamId: '',
+    streamId: '9e9771ce9e088a4aa0f8ae636945b9eb',
     youtubeId: 'uMAAN81NUl4',
+    thumbFrom: 'youtube', // mesma capa de antes
     color: {
       before: './color/Antes-CasamentoGrazi.png',
       after:  './color/Depois-CasamentoGrazi.png',
@@ -129,7 +132,7 @@ window.VIDEOS = [
         name: 'VCF PowerGrade V02',
         url: 'https://vincentcolorfilm.com/products/vcf-powergrade-v02',
       },
-      breakdown: { youtubeId: 'XyllHy_dS2M' },
+      breakdown: { streamId: 'f0a000100232ad45614997b60eafa9e8', youtubeId: 'XyllHy_dS2M' },
     },
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
@@ -168,8 +171,9 @@ window.VIDEOS = [
     title: 'Formatura da Gio',
     year: '2026',
     category: 'Graduation film',
-    streamId: '',
+    streamId: 'e18e064a56ced6553e0ec220def58618',
     youtubeId: 'i2zMYQGhsQU',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Só no "Ver tudo": a home fica com 6.
     featured: false,
     // Frames verticais (9:16) — a moldura se adapta sozinha.
@@ -199,8 +203,9 @@ window.VIDEOS = [
     title: 'São Julhão do Riachuelo Contact Center',
     year: '2026',
     category: 'Aftermovie',
-    streamId: '',
+    streamId: 'fd615f2e70246c9f3922cfcf86b58086',
     youtubeId: 'KyalhB1Udh4',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Fora do ar. Tire esta linha pra voltar.
     hidden: true,
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
@@ -209,8 +214,9 @@ window.VIDEOS = [
     title: 'Pre Wedding Thaynara e Ruan',
     year: '2026',
     category: 'Pre Wedding Session',
-    streamId: '',
+    streamId: '44d487d915c51a3b1dd41d3d9ee425cc',
     youtubeId: 'IzkRaAMCK7E',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Só no "Ver tudo": a home fica com 6.
     featured: false,
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
@@ -219,8 +225,9 @@ window.VIDEOS = [
     title: 'Corte Pastor Edson - Igreja ADPAZ',
     year: '2026',
     category: 'Corte',
-    streamId: '',
+    streamId: '91bd705f3afb67bbe3940b1c89725477',
     youtubeId: 'tXvVcFDQ8v0',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Fora do ar. Tire esta linha pra voltar (ao "Ver tudo").
     hidden: true,
     featured: false,

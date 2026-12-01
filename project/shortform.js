@@ -51,8 +51,9 @@ window.SHORTFORM = [
     grupo: 'conteudos',
     subtitle: 'Frame Company',
     year: '2026',
-    streamId: '',
+    streamId: 'e18e064a56ced6553e0ec220def58618',
     youtubeId: 'i2zMYQGhsQU',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Fora do ar. Tire esta linha pra voltar.
     hidden: true,
     // Mesmo trabalho que aparece em videos.js — mesma color.
@@ -72,8 +73,9 @@ window.SHORTFORM = [
     grupo: 'conteudos',
     subtitle: 'Material do Lucas haither',
     year: '2026',
-    streamId: '',
+    streamId: 'd2d30e79ee9d8525478731dafb5c2250',
     youtubeId: 'OS2igPCMd6Y',
+    thumbFrom: 'youtube', // mesma capa de antes
     color: {
       before: './color/Antes-ReelsLucas.png',
       after:  './color/Depois-ReelsLucas.png',
@@ -93,8 +95,8 @@ window.SHORTFORM = [
   { year: '2026', grupo: 'talking', streamId: '72a7083b07ac9d07dc6ccb0cdb9768ac', youtubeId: 'bh26AsRRqlU' },   // Dr. Gutembergh - Reels 2
   { year: '2026', grupo: 'pgprime', streamId: '45df435cc02dda196a162520fed581da', youtubeId: 'tVyhkeuP1NQ' },   // Black Week PG Prime - Haval H9
   // Novos (01/12/2026): só no YouTube, não listados.
-  { year: '2026', grupo: 'conteudos', youtubeId: 'RYaLE3El7hs' }, // Reels estúdio - sobre som (prévia 2)
-  { year: '2026', grupo: 'talking', youtubeId: 'NbDRDCYnuKs' },   // Dr. Gutembergh - Reels 4
-  { year: '2026', grupo: 'talking', youtubeId: 'Vggrs5saY_4' },   // Dr. Gutembergh - Reels 4 (outra versão)
-  { year: '2026', grupo: 'talking', youtubeId: 'BRI0IcV7dqg' },   // Dr. Gutembergh - Reels 5
+  { year: '2026', grupo: 'conteudos', streamId: 'd2a6c25f707ab9646a6704c6b9f01061', youtubeId: 'RYaLE3El7hs', thumbFrom: 'youtube' }, // Reels estúdio - sobre som (prévia 2)
+  { year: '2026', grupo: 'talking', streamId: '33a08cb1a5bc134143e66a32dc71172f', youtubeId: 'NbDRDCYnuKs', thumbFrom: 'youtube' },   // Dr. Gutembergh - Reels 4
+  { year: '2026', grupo: 'talking', streamId: '931cba8ad243ea38ef60b991e6a06703', youtubeId: 'Vggrs5saY_4', thumbFrom: 'youtube' },   // Dr. Gutembergh - Reels 4 (outra versão)
+  { year: '2026', grupo: 'talking', streamId: 'e7cdfe64d79e8638224bb81aec127ae9', youtubeId: 'BRI0IcV7dqg', thumbFrom: 'youtube' },   // Dr. Gutembergh - Reels 5
 ];
