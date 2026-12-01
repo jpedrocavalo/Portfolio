@@ -92,8 +92,9 @@ window.VIDEOS = [
     title: 'Osteomed Hands-On',
     year: '2026',
     category: 'COBRAC',
-    streamId: '',
+    streamId: '27ece325fd7c23c68a2c3bc248e080e6',
     youtubeId: '5APIH15Dqzs',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Fora da lista principal (segue no projeto COBRAC). Tire esta
     // linha pra voltar ao "Ver tudo".
     hidden: true,
@@ -109,8 +110,9 @@ window.VIDEOS = [
     title: 'Osteomed Stands',
     year: '2026',
     category: 'COBRAC',
-    streamId: '',
+    streamId: '965ca00112b62808711ab9bd22798027',
     youtubeId: 'CP-8HF5MyPw',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Capa própria (original em heroes/Thumb osteomed stands.png)
     poster: './capas/osteomed-stands.jpg',
     // Só no "Ver tudo", fora dos selecionados da home.
@@ -142,8 +144,9 @@ window.VIDEOS = [
     featuredTitle: 'Toguro - Click Digital',
     year: '2026',
     category: 'Click Digital',
-    streamId: '',
+    streamId: '1491a335ab3c15974aa6000d53fbc9b5',
     youtubeId: 'tISm1v0PylA',
+    thumbFrom: 'youtube', // mesma capa de antes
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
@@ -163,8 +166,9 @@ window.VIDEOS = [
     featuredTitle: 'Prof. Gilberto - Click Digital',
     year: '2026',
     category: 'Click Digital',
-    streamId: '',
+    streamId: '580227e2ddbcee79d2518b82ea5b52cd',
     youtubeId: 'm5ONXDVMCxE',
+    thumbFrom: 'youtube', // mesma capa de antes
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
@@ -193,8 +197,9 @@ window.VIDEOS = [
     title: 'henRICO MEIreles',
     year: '2026',
     category: 'Click Digital',
-    streamId: '',
+    streamId: '617e60a4fc87d3a9f86341c60927052e',
     youtubeId: 'TZWZGTslZwk',
+    thumbFrom: 'youtube', // mesma capa de antes
     // Só no "Ver tudo", fora dos selecionados da home.
     featured: false,
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
