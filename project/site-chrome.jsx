@@ -145,7 +145,7 @@ function PillButton({ href, filled, children }) {
 }
 
 // Chamada de contato no fim das páginas.
-function ContactCta({ lang, isMobile }) {
+function ContactCta({ lang, isMobile, email = 'contato@jotapfilms.com' }) {
   const t = window.I18N[lang].contact;
   return (
     <section id="contact" style={{
@@ -165,7 +165,7 @@ function ContactCta({ lang, isMobile }) {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: isMobile ? 'flex-start' : 'flex-end', gap: 16 }}>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <PillButton href="https://wa.me/5584988370946" filled>WhatsApp <span>↗</span></PillButton>
-          <PillButton href="https://mail.google.com/mail/?view=cm&fs=1&to=jotapfilms@gmail.com">jotapfilms@gmail.com <span>↗</span></PillButton>
+          <PillButton href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}>{email} <span>↗</span></PillButton>
           <PillButton href="https://www.instagram.com/jotapfilms/">Instagram <span>↗</span></PillButton>
         </div>
         <div style={TH.label}>{t.openFor}</div>

@@ -1,6 +1,6 @@
 /* global React */
 
-function ContactModal({ open, onClose, lang }) {
+function ContactModal({ open, onClose, lang, email = 'contato@jotapfilms.com' }) {
   const { useEffect, useState } = React;
   const TH = window.THEME;
   const P = TH.palette;
@@ -81,7 +81,7 @@ function ContactModal({ open, onClose, lang }) {
         style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start', padding: '0 40px' }}
       >
         <HoverLink href="https://wa.me/5584988370946">WhatsApp</HoverLink>
-        <HoverLink href="https://mail.google.com/mail/?view=cm&fs=1&to=jotapfilms@gmail.com">E-mail</HoverLink>
+        <HoverLink href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}>E-mail</HoverLink>
       </div>
     </div>
   );
