@@ -392,6 +392,7 @@ const TEXTOS_EN = {
     'Real Time and post-event editing coverage at the Brazilian Congress of Oral and Maxillofacial Surgery and Traumatology.',
   'Material do Lucas haither':            "Lucas haither's footage",
   'Material do Lucas haither.':           "Lucas haither's footage.",
+  'Edição e finalização para Vic Filmes.': 'Editing and finishing for Vic Filmes.',
 };
 
 // Devolve o texto no idioma pedido. PT passa direto; EN procura no

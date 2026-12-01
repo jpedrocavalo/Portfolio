@@ -156,6 +156,9 @@ window.VIDEOS = [
     streamId: 'dd5aa4e199077986fe1f303cf2599cbe',
     youtubeId: '8gt8Q8ZzfDk',
     thumbFrom: 'youtube',
+    color: {
+      breakdown: { streamId: 'c06cabdc4557b5ef5acf4bf2a1f14974', youtubeId: 'd9m5OHT22cw' },
+    },
     description: '',
   },
   {
@@ -269,6 +272,9 @@ window.VIDEOS = [
     youtubeId: 'DW40zTzVE4c',
     thumbFrom: 'youtube',
     featured: false, // visível no "Ver tudo"
+    color: {
+      breakdown: { streamId: '890db37ff74564f1311d460a2f31a074', youtubeId: 'mTbsDhtG5I8' },
+    },
     description: '',
   },
   {
