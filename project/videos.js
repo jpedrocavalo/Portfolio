@@ -120,36 +120,6 @@ window.VIDEOS = [
     description: 'Trabalho de edição para o Congresso Brasileiro de cirurgia e traumatologia buco-maxilo facial.\n\nrepresentando a Frame Company',
   },
   {
-    title: 'Aftermovie - Guará e Graziele',
-    year: '2026',
-    category: 'Wedding film',
-    streamId: '9e9771ce9e088a4aa0f8ae636945b9eb',
-    youtubeId: 'uMAAN81NUl4',
-    thumbFrom: 'youtube', // mesma capa de antes
-    poster: './capas/casamento-grazi.jpg', // capa = o Depois do color
-    color: {
-      before: './color/Antes-CasamentoGrazi.png',
-      after:  './color/Depois-CasamentoGrazi.png',
-      powergrade: {
-        name: 'VCF PowerGrade V02',
-        url: 'https://vincentcolorfilm.com/products/vcf-powergrade-v02',
-      },
-      breakdown: { streamId: 'f0a000100232ad45614997b60eafa9e8', youtubeId: 'XyllHy_dS2M' },
-    },
-    description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
-  },
-  {
-    title: 'Toguro',
-    // Só no grid da home; no resto o título fica sem o sufixo.
-    featuredTitle: 'Toguro - Click Digital',
-    year: '2026',
-    category: 'Click Digital',
-    streamId: '1491a335ab3c15974aa6000d53fbc9b5',
-    youtubeId: 'tISm1v0PylA',
-    thumbFrom: 'youtube', // mesma capa de antes
-    description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
-  },
-  {
     title: 'Trailer Casamento - Beatriz e Erick',
     year: '2026',
     category: 'Wedding film',
@@ -167,6 +137,36 @@ window.VIDEOS = [
       breakdown: { streamId: 'c06cabdc4557b5ef5acf4bf2a1f14974', youtubeId: 'd9m5OHT22cw' },
     },
     description: 'Edição e finalização para Capítulos Films.',
+  },
+  {
+    title: 'Toguro',
+    // Só no grid da home; no resto o título fica sem o sufixo.
+    featuredTitle: 'Toguro - Click Digital',
+    year: '2026',
+    category: 'Click Digital',
+    streamId: '1491a335ab3c15974aa6000d53fbc9b5',
+    youtubeId: 'tISm1v0PylA',
+    thumbFrom: 'youtube', // mesma capa de antes
+    description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
+  },
+  {
+    title: 'Aftermovie - Guará e Graziele',
+    year: '2026',
+    category: 'Wedding film',
+    streamId: '9e9771ce9e088a4aa0f8ae636945b9eb',
+    youtubeId: 'uMAAN81NUl4',
+    thumbFrom: 'youtube', // mesma capa de antes
+    poster: './capas/casamento-grazi.jpg', // capa = o Depois do color
+    color: {
+      before: './color/Antes-CasamentoGrazi.png',
+      after:  './color/Depois-CasamentoGrazi.png',
+      powergrade: {
+        name: 'VCF PowerGrade V02',
+        url: 'https://vincentcolorfilm.com/products/vcf-powergrade-v02',
+      },
+      breakdown: { streamId: 'f0a000100232ad45614997b60eafa9e8', youtubeId: 'XyllHy_dS2M' },
+    },
+    description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
     title: 'Prof. Gilberto',
