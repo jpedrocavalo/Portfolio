@@ -275,7 +275,7 @@ window.VIDEOS = [
   {
     title: 'XV Sofia',
     year: '2026',
-    category: '15 anos',
+    category: 'Sweet 15 film',
     streamId: 'db9f8aea1b6248950af86e22866f9619',
     youtubeId: 'DW40zTzVE4c',
     thumbFrom: 'youtube',

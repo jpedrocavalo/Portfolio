@@ -332,6 +332,7 @@ window.getInitialLang = function () {
 const CATEGORIAS_PT = {
   'Wedding film':        'Filme de casamento',
   'Graduation film':     'Filme de formatura',
+  'Sweet 15 film':       'Filme de 15 anos',
   'Pre Wedding Session': 'Ensaio pré-wedding',
   'Aftermovie':          'Aftermovie',
   'Corte':               'Corte',
@@ -361,6 +362,7 @@ const TEXTOS_EN = {
   '1 ano do Posto cobé':                  '1 year of Posto cobé',
   'Making Of da Noiva - Júlia e Ícaro':   "Bride's Making Of - Júlia and Ícaro",
   'Aftermovie - Guará e Graziele':        'Aftermovie - Guará and Graziele',
+  'Trailer Casamento - Beatriz e Erick':  'Wedding Trailer - Beatriz and Erick',
   'Vender é minha arte':                  'Selling Is My Art',
   'Formatura da Gio':                     "Gio's Graduation",
   'Pre Wedding Thaynara e Ruan':          'Pre Wedding Thaynara and Ruan',

@@ -367,7 +367,7 @@ function App() {
 
   return (
     <div style={{ width: '100%' }}>
-      {ContactModal && <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} lang={lang} email="colorist@jotapfilms.com" />}
+      {ContactModal && <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} lang={lang} email="colorist@jotapfilms.com" instagram="jotapcolorist" />}
       <window.SiteHeader current="works" colorist lang={lang} setLang={setLang} onContactOpen={() => setContactOpen(true)} />
 
       {/* Abertura: título à esquerda, ficha e descrição à direita */}
@@ -421,7 +421,7 @@ function App() {
         lang={lang}
       />
 
-      <window.ContactCta lang={lang} isMobile={isMobile} email="colorist@jotapfilms.com" />
+      <window.ContactCta lang={lang} isMobile={isMobile} email="colorist@jotapfilms.com" instagram="jotapcolorist" />
       <window.SiteFooter colorist lang={lang} />
     </div>
   );
