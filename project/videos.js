@@ -206,6 +206,7 @@ window.VIDEOS = [
   },
   {
     title: 'São Julhão do Riachuelo Contact Center',
+    hidden: true, // tirado do site (ADPAZ/Riachuelo)
     year: '2026',
     category: 'Aftermovie',
     streamId: 'fd615f2e70246c9f3922cfcf86b58086',
@@ -227,6 +228,7 @@ window.VIDEOS = [
   },
   {
     title: 'Corte Pastor Edson - Igreja ADPAZ',
+    hidden: true, // tirado do site (ADPAZ/Riachuelo)
     year: '2026',
     category: 'Corte',
     streamId: '91bd705f3afb67bbe3940b1c89725477',
@@ -237,6 +239,7 @@ window.VIDEOS = [
   },
   {
     title: 'Desfile Riachuelo Contact Center',
+    hidden: true, // tirado do site (ADPAZ/Riachuelo)
     year: '2026',
     category: 'Desfile',
     streamId: '2f0edcdeec3d19dfdc37d62c0458d121',
@@ -270,6 +273,7 @@ window.VIDEOS = [
   },
   {
     title: 'Batismo - Igreja ADPAZ',
+    hidden: true, // tirado do site (ADPAZ/Riachuelo)
     year: '2026',
     category: 'Igreja ADPAZ',
     streamId: '8fdef96dab09febe292b9b118e00e6e7',
@@ -280,6 +284,7 @@ window.VIDEOS = [
   },
   {
     title: 'After Vigília - Igreja ADPAZ',
+    hidden: true, // tirado do site (ADPAZ/Riachuelo)
     year: '2026',
     category: 'Igreja ADPAZ',
     streamId: 'fc2772216c03a46ab729c4c82ac18f06',
