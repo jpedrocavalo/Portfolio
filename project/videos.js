@@ -150,15 +150,13 @@ window.VIDEOS = [
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
-    title: 'Vender é minha arte',
+    title: 'Trailer Casamento',
     year: '2026',
-    category: 'Frame Company',
-    streamId: '814ed84eea8f5df5116be4b4d104cf05',
-    youtubeId: 'lDxuQXhBGoU',
-    // Sem YouTube, a capa vem de um frame do Cloudflare. O primeiro
-    // quadro é preto (fade in), então escolhemos um mais à frente.
-    thumbTime: '15s',
-    description: 'Trabalho de edição Real Time para o evento Vender é minha arte.\n\nrepresentando a Frame Company',
+    category: 'Wedding film',
+    streamId: 'dd5aa4e199077986fe1f303cf2599cbe',
+    youtubeId: '8gt8Q8ZzfDk',
+    thumbFrom: 'youtube',
+    description: '',
   },
   {
     title: 'Prof. Gilberto',
@@ -252,14 +250,16 @@ window.VIDEOS = [
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
-    title: 'Trailer Casamento',
+    title: 'Vender é minha arte',
     year: '2026',
-    category: 'Wedding film',
-    streamId: 'dd5aa4e199077986fe1f303cf2599cbe',
-    youtubeId: '8gt8Q8ZzfDk',
-    thumbFrom: 'youtube',
-    featured: false, // visível no "Ver tudo"
-    description: '',
+    category: 'Frame Company',
+    streamId: '814ed84eea8f5df5116be4b4d104cf05',
+    youtubeId: 'lDxuQXhBGoU',
+    // Sem YouTube, a capa vem de um frame do Cloudflare. O primeiro
+    // quadro é preto (fade in), então escolhemos um mais à frente.
+    thumbTime: '15s',
+    featured: false, // saiu da home (01/12/2026); segue no "Ver tudo"
+    description: 'Trabalho de edição Real Time para o evento Vender é minha arte.\n\nrepresentando a Frame Company',
   },
   {
     title: 'XV Sofia',
