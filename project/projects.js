@@ -82,7 +82,6 @@ window.PROJECTS = [
         // Short vertical: o player abre em 9:16 em vez de 16:9
         vertical: true,
         // Fora do ar enquanto o vídeo é atualizado. Tire esta linha pra voltar.
-        hidden: true,
         description: 'Trabalho de edição para o Congresso Brasileiro de cirurgia e traumatologia buco-maxilo facial.\n\nrepresentando a Frame Company',
       },
       {
@@ -97,8 +96,13 @@ window.PROJECTS = [
         streamId: 'fae41761717fa1b1789e58eccfebbcb4',
         youtubeId: '5HcYlKl8qNA',
         thumbFrom: 'youtube', // mesma capa de antes
-        // Fora do ar. Tire esta linha pra voltar.
-        hidden: true,
+        description: 'Trabalho de edição para o Congresso Brasileiro de cirurgia e traumatologia buco-maxilo facial.\n\nrepresentando a Frame Company',
+      },
+      {
+        title: 'Materialise dia 2',
+        streamId: '317a2bf950d43859e7ac307797076421',
+        youtubeId: 'Y-uVkDipKCU',
+        thumbFrom: 'youtube',
         description: 'Trabalho de edição para o Congresso Brasileiro de cirurgia e traumatologia buco-maxilo facial.\n\nrepresentando a Frame Company',
       },
       {
@@ -116,6 +120,13 @@ window.PROJECTS = [
         streamId: '27ece325fd7c23c68a2c3bc248e080e6',
         youtubeId: '5APIH15Dqzs',
         thumbFrom: 'youtube', // mesma capa de antes
+        description: 'Trabalho de edição para o Congresso Brasileiro de cirurgia e traumatologia buco-maxilo facial.\n\nrepresentando a Frame Company',
+      },
+      {
+        title: 'Mauricio e Guilherme Hands-On',
+        streamId: '7dc59ec45aba050a26bcc43e0602a10c',
+        youtubeId: 'pEefDxmzO3Y',
+        thumbFrom: 'youtube',
         description: 'Trabalho de edição para o Congresso Brasileiro de cirurgia e traumatologia buco-maxilo facial.\n\nrepresentando a Frame Company',
       },
     ],

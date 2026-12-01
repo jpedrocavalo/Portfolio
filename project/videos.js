@@ -154,7 +154,7 @@ window.VIDEOS = [
     year: '2026',
     category: 'Frame Company',
     streamId: '814ed84eea8f5df5116be4b4d104cf05',
-    youtubeId: '', // FALTA subir no YouTube antes de 21/12 (só existe no Cloudflare)
+    youtubeId: 'lDxuQXhBGoU',
     // Sem YouTube, a capa vem de um frame do Cloudflare. O primeiro
     // quadro é preto (fade in), então escolhemos um mais à frente.
     thumbTime: '15s',
@@ -211,8 +211,7 @@ window.VIDEOS = [
     streamId: 'fd615f2e70246c9f3922cfcf86b58086',
     youtubeId: 'KyalhB1Udh4',
     thumbFrom: 'youtube', // mesma capa de antes
-    // Fora do ar. Tire esta linha pra voltar.
-    hidden: true,
+    featured: false, // visível no "Ver tudo"
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
@@ -233,9 +232,60 @@ window.VIDEOS = [
     streamId: '91bd705f3afb67bbe3940b1c89725477',
     youtubeId: 'tXvVcFDQ8v0',
     thumbFrom: 'youtube', // mesma capa de antes
-    // Fora do ar. Tire esta linha pra voltar (ao "Ver tudo").
-    hidden: true,
-    featured: false,
+    featured: false, // visível no "Ver tudo"
     description: 'Trabalho voluntário de edição para a igreja ADPaz - Campus Zona Sul',
-  }
+  },
+  {
+    title: 'Desfile Riachuelo Contact Center',
+    year: '2026',
+    category: 'Desfile',
+    streamId: '2f0edcdeec3d19dfdc37d62c0458d121',
+    youtubeId: 'C1hckGs0EIQ',
+    thumbFrom: 'youtube',
+    featured: false, // visível no "Ver tudo"
+    color: {
+      breakdown: { streamId: '8f60ffde5c574b441c8f7cfb0fa993ce', youtubeId: 'JrbH6NxLlXg' },
+    },
+    description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
+  },
+  {
+    title: 'Trailer Casamento',
+    year: '2026',
+    category: 'Wedding film',
+    streamId: 'dd5aa4e199077986fe1f303cf2599cbe',
+    youtubeId: '8gt8Q8ZzfDk',
+    thumbFrom: 'youtube',
+    featured: false, // visível no "Ver tudo"
+    description: '',
+  },
+  {
+    title: 'XV Sofia',
+    year: '2026',
+    category: '15 anos',
+    streamId: 'db9f8aea1b6248950af86e22866f9619',
+    youtubeId: 'DW40zTzVE4c',
+    thumbFrom: 'youtube',
+    featured: false, // visível no "Ver tudo"
+    description: '',
+  },
+  {
+    title: 'Batismo - Igreja ADPAZ',
+    year: '2026',
+    category: 'Igreja ADPAZ',
+    streamId: '8fdef96dab09febe292b9b118e00e6e7',
+    youtubeId: '57KpYnk0A1s',
+    thumbFrom: 'youtube',
+    featured: false, // visível no "Ver tudo"
+    description: 'Trabalho voluntário de edição para a igreja ADPaz - Campus Zona Sul',
+  },
+  {
+    title: 'After Vigília - Igreja ADPAZ',
+    year: '2026',
+    category: 'Igreja ADPAZ',
+    streamId: 'fc2772216c03a46ab729c4c82ac18f06',
+    youtubeId: 'zV04tSv7QZw',
+    thumbFrom: 'youtube',
+    featured: false, // visível no "Ver tudo"
+    description: 'Trabalho voluntário de edição para a igreja ADPaz - Campus Zona Sul',
+  },
 ];
