@@ -159,6 +159,10 @@ window.VIDEOS = [
     color: {
       before: './color/Antes-Trailercasamento.jpg',
       after:  './color/Depois-Trailercasamento.jpg',
+      powergrade: {
+        name: 'CinePrint Studio',
+        url: 'https://www.tombolles.net/cineprint-studio',
+      },
       breakdown: { streamId: 'c06cabdc4557b5ef5acf4bf2a1f14974', youtubeId: 'd9m5OHT22cw' },
     },
     description: 'Edição e finalização para Capítulos Films.',
@@ -279,6 +283,10 @@ window.VIDEOS = [
       before: './color/Antes-XVSofia.jpg',
       after:  './color/Depois-XVSofia.jpg',
       nodes:  './color/Node-XVSofia.png',
+      powergrade: {
+        name: 'CinePrint Studio',
+        url: 'https://www.tombolles.net/cineprint-studio',
+      },
       breakdown: { streamId: '890db37ff74564f1311d460a2f31a074', youtubeId: 'mTbsDhtG5I8' },
     },
     description: 'Edição e finalização para Capítulos Films.',
