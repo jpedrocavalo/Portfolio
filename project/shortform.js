@@ -100,6 +100,21 @@ window.SHORTFORM = [
   { year: '2026', grupo: 'talking', streamId: '33a08cb1a5bc134143e66a32dc71172f', youtubeId: 'NbDRDCYnuKs', thumbFrom: 'youtube' },   // Dr. Gutembergh - Reels 4
   { year: '2026', grupo: 'talking', streamId: '931cba8ad243ea38ef60b991e6a06703', youtubeId: 'Vggrs5saY_4', thumbFrom: 'youtube' },   // Dr. Gutembergh - Reels 4 (outra versão)
   { year: '2026', grupo: 'talking', streamId: 'e7cdfe64d79e8638224bb81aec127ae9', youtubeId: 'BRI0IcV7dqg', thumbFrom: 'youtube' },   // Dr. Gutembergh - Reels 5
+  // Talking-Head (01/12/2026): YouTube não listado + Cloudflare.
+  { year: '2026', grupo: 'talking', streamId: 'e8407e58bce58a40f36f50853d360d4c', youtubeId: 'tC_IyVOKWMI', thumbFrom: 'youtube' }, // Hipócrates
+  { year: '2026', grupo: 'talking', streamId: 'c5abf67280f4ffa9c30c31c97858d523', youtubeId: 'u2hsMsBynd4', thumbFrom: 'youtube' }, // Êxito
+  { year: '2026', grupo: 'talking', streamId: '4d8ab7900705bfc2eb6f472e45798e10', youtubeId: 'WVdQZRZR5OQ', thumbFrom: 'youtube' }, // Vacinação
+  { year: '2026', grupo: 'talking', streamId: '35409ef6ba75a3c8fdacdec1098ddb22', youtubeId: 'B14YUWPMFns', thumbFrom: 'youtube' }, // Qual roupa ir
+  { year: '2026', grupo: 'talking', streamId: '927f84fbbcefe6545af205a0e97e4567', youtubeId: 'yLOgvXCeJpw', thumbFrom: 'youtube' }, // Qual processo
+  { year: '2026', grupo: 'talking', streamId: '5adf12781f6054b11458439ffd0fe768', youtubeId: 'HjTlwgEiWbo', thumbFrom: 'youtube' }, // Novembro Azul
+  { year: '2026', grupo: 'talking', streamId: 'a63a56b6b00ba1286d818fc9e0beb7d2', youtubeId: 'tm8pe-fR0ZA', thumbFrom: 'youtube' }, // Inauguração Bendle
+  { year: '2026', grupo: 'talking', streamId: '1fe57b514bd7ab50669dc8c747961c84', youtubeId: '1-Y0TJc6HvQ', thumbFrom: 'youtube' }, // Paulo conteúdo
+  { year: '2026', grupo: 'talking', streamId: 'b9178c32cc9e60e727739cf040ced161', youtubeId: 'NvaO3KAUGv0', thumbFrom: 'youtube' }, // Organização
+  { year: '2026', grupo: 'talking', streamId: '59c34a43e11196e8b8c76d875b783b2c', youtubeId: 'ikFgZHQFh2c', thumbFrom: 'youtube' }, // Nenel loja com lettering
+  { year: '2026', grupo: 'talking', streamId: '69b2527ecd06b97bc38032c08db2eef9', youtubeId: 'ucCVXgj6rh4', thumbFrom: 'youtube' }, // Nenel apresentação
+  { year: '2026', grupo: 'talking', streamId: '0c55803031756f498c8eabd25eae478a', youtubeId: 'nE_NCA9FfzQ', thumbFrom: 'youtube' }, // Nenel 4
+  { year: '2026', grupo: 'talking', streamId: '2dbbb0aa45a8dc1df9eb20f93813540e', youtubeId: 'KFIIybe15Hw', thumbFrom: 'youtube' }, // Nenel 3
+  { year: '2026', grupo: 'talking', streamId: '99fe65ee32261d5b9599e129dc9bd3e6', youtubeId: 'vB5gEQ9FzYM', thumbFrom: 'youtube' }, // Inauguração TH
   // Grupo PG Prime (01/12/2026): YouTube não listado + Cloudflare.
   { year: '2026', grupo: 'pgprime', streamId: '1aa4cedc9c29fff8b418fc6041b6a976', youtubeId: 'lDY-BdowlTM', thumbFrom: 'youtube' }, // Volvo 0511
   { year: '2026', grupo: 'pgprime', streamId: 'f4cca6ae518ecb6a820cb4fac618d73c', youtubeId: 'm5kuT6zmrug', thumbFrom: 'youtube' }, // Terapia automotiva
