@@ -79,7 +79,7 @@ window.VIDEOS = [
     thumbFrom: 'youtube', // mesma capa de antes
     // Capa própria (original em heroes/Thumb Making of.png, 3,5 MB;
     // esta é a versão leve pra web)
-    poster: './capas/makingof-julia.jpg',
+    poster: './capas/making-of-julia-depois.jpg', // capa = o Depois do color
     color: {
       before: './color/Antes-Makingofjulia.png',
       after:  './color/Depois-Makingofjulia.png',
@@ -126,6 +126,7 @@ window.VIDEOS = [
     streamId: '9e9771ce9e088a4aa0f8ae636945b9eb',
     youtubeId: 'uMAAN81NUl4',
     thumbFrom: 'youtube', // mesma capa de antes
+    poster: './capas/casamento-grazi.jpg', // capa = o Depois do color
     color: {
       before: './color/Antes-CasamentoGrazi.png',
       after:  './color/Depois-CasamentoGrazi.png',
@@ -188,6 +189,7 @@ window.VIDEOS = [
     // Só no "Ver tudo": a home fica com 6.
     featured: false,
     // Frames verticais (9:16) — a moldura se adapta sozinha.
+    poster: './capas/formatura-gio.jpg', // capa = o Depois do color
     color: {
       before: './color/Antes-FormaturaGio.png',
       after:  './color/Depois-FormaturaGio.png',

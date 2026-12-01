@@ -58,6 +58,7 @@ window.SHORTFORM = [
     // Fora do ar. Tire esta linha pra voltar.
     hidden: true,
     // Mesmo trabalho que aparece em videos.js — mesma color.
+    poster: './capas/formatura-gio.jpg', // capa = o Depois do color
     color: {
       before: './color/Antes-FormaturaGio.png',
       after:  './color/Depois-FormaturaGio.png',
@@ -77,6 +78,7 @@ window.SHORTFORM = [
     streamId: 'd2d30e79ee9d8525478731dafb5c2250',
     youtubeId: 'OS2igPCMd6Y',
     thumbFrom: 'youtube', // mesma capa de antes
+    poster: './capas/reels-lucas.jpg', // capa = o Depois do color
     color: {
       before: './color/Antes-ReelsLucas.png',
       after:  './color/Depois-ReelsLucas.png',
