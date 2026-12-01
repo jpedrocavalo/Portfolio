@@ -157,6 +157,8 @@ window.VIDEOS = [
     youtubeId: '8gt8Q8ZzfDk',
     thumbFrom: 'youtube',
     color: {
+      before: './color/Antes-Trailercasamento.jpg',
+      after:  './color/Depois-Trailercasamento.jpg',
       breakdown: { streamId: 'c06cabdc4557b5ef5acf4bf2a1f14974', youtubeId: 'd9m5OHT22cw' },
     },
     description: '',
@@ -273,6 +275,9 @@ window.VIDEOS = [
     thumbFrom: 'youtube',
     featured: false, // visível no "Ver tudo"
     color: {
+      before: './color/Antes-XVSofia.jpg',
+      after:  './color/Depois-XVSofia.jpg',
+      nodes:  './color/Node-XVSofia.png',
       breakdown: { streamId: '890db37ff74564f1311d460a2f31a074', youtubeId: 'mTbsDhtG5I8' },
     },
     description: '',
