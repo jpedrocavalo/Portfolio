@@ -70,9 +70,34 @@ const GRUPOS = [
 ];
 const grupoDe = (item) => (GRUPOS.some((g) => g.id === item.grupo) ? item.grupo : 'conteudos');
 
+// Seção com mais vídeos que isto abre fechada: só a primeira linha + "Ver mais".
+const LIMITE_FECHADO = 7;
+const CARD_MIN = 240;   // mesma largura mínima do grid (desktop)
+const GAP_DESK = 24;
+const PAD_DESK = 40;
+
+// Quantos cards cabem numa linha do grid agora (acompanha o tamanho da janela).
+function useColunas(isMobile) {
+  const calc = () => {
+    if (isMobile) return 2;
+    const util = document.documentElement.clientWidth - PAD_DESK * 2;
+    return Math.max(1, Math.floor((util + GAP_DESK) / (CARD_MIN + GAP_DESK)));
+  };
+  const [n, setN] = useState(calc);
+  React.useEffect(() => {
+    const f = () => setN(calc());
+    f();
+    window.addEventListener('resize', f);
+    return () => window.removeEventListener('resize', f);
+  }, [isMobile]);
+  return n;
+}
+
 function App() {
   const [openIndex, setOpenIndex] = useState(null);
   const isMobile = window.useIsMobile();
+  const colunas = useColunas(isMobile);
+  const [abertos, setAbertos] = useState({});   // grupo -> mostrando tudo?
   const ShortformModal = window.ShortformModal;
   const SfCard = window.SfCard;
   const [lang, setLangState] = useState(window.getInitialLang());
@@ -120,6 +145,10 @@ function App() {
         const itens = SHORTFORM.map((item, i) => ({ item, i })).filter(({ item }) => grupoDe(item) === g.id);
         if (!itens.length) return null;
         const nome = typeof g.nome === 'string' ? g.nome : (g.nome[lang] || g.nome.pt);
+        const fechavel = itens.length > LIMITE_FECHADO && itens.length > colunas;
+        const aberto = !fechavel || abertos[g.id];
+        const visiveis = aberto ? itens : itens.slice(0, colunas);
+        const resto = itens.length - colunas;
         return (
           <section key={g.id} style={{ padding: isMobile ? '0 20px 56px' : '0 40px 88px' }}>
             <div style={{
@@ -135,10 +164,34 @@ function App() {
               gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fill, minmax(240px, 1fr))',
               gap: isMobile ? 12 : 24,
             }}>
-              {itens.map(({ item, i }) => (
+              {visiveis.map(({ item, i }) => (
                 <SfCard key={i} item={item} index={i} onOpen={setOpenIndex} width="100%" still lang={lang} />
               ))}
             </div>
+            {fechavel && (
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: isMobile ? 20 : 32 }}>
+                <button
+                  type="button"
+                  onClick={() => setAbertos((a) => ({ ...a, [g.id]: !aberto }))}
+                  style={{
+                    ...TH.label,
+                    color: PALETTE.fg,
+                    background: 'transparent',
+                    border: `1px solid ${PALETTE.line}`,
+                    borderRadius: 999,
+                    padding: isMobile ? '10px 20px' : '12px 26px',
+                    cursor: 'pointer',
+                    transition: 'border-color 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = PALETTE.fg)}
+                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = PALETTE.line)}
+                >
+                  {aberto
+                    ? (lang === 'en' ? 'Show less' : 'Ver menos')
+                    : (lang === 'en' ? `See more (+${resto})` : `Ver mais (+${resto})`)}
+                </button>
+              </div>
+            )}
           </section>
         );
       })}
