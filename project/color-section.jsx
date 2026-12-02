@@ -313,16 +313,21 @@ function ColorSection({ color, isMobile, lang, compact, noHeading }) {
         );
       })}
 
-      {/* Estrutura de nodes — contain pra não cortar nenhum node */}
-      <div style={{ marginTop: isMobile ? 24 : 32 }}>
-        <ColorSlot label={t.nodes} src={color.nodes} alt={t.nodes}
-          ratio={isMobile ? '16 / 9' : '21 / 9'} isMobile={isMobile}
-          soonLabel={t.soon} fit="contain" />
+      {/* Estrutura de nodes — contain pra não cortar nenhum node.
+          Sem print (color.nodes vazio), o espaço some; os créditos ficam. */}
+      {(color.nodes || color.powergrade || color.lut) && (
+      <div style={{ marginTop: color.nodes ? (isMobile ? 24 : 32) : 0 }}>
+        {color.nodes && (
+          <ColorSlot label={t.nodes} src={color.nodes} alt={t.nodes}
+            ratio={isMobile ? '16 / 9' : '21 / 9'} isMobile={isMobile}
+            soonLabel={t.soon} fit="contain" />
+        )}
 
         {/* Base usada — fica com os nodes porque é parte deles */}
         <CreditoBase label={t.powergrade} item={color.powergrade} primeiro />
         <CreditoBase label={t.lut} item={color.lut} />
       </div>
+      )}
 
       {/* Vídeo do breakdown. Só entra quando o trabalho declara o campo:
           sem a chave `breakdown`, nem o espaço reservado aparece. */}
