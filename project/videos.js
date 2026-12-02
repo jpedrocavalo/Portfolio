@@ -150,23 +150,24 @@ window.VIDEOS = [
     description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
-    title: 'Aftermovie - Guará e Graziele',
+    title: 'XV Sofia',
     year: '2026',
-    category: 'Wedding film',
-    streamId: '9e9771ce9e088a4aa0f8ae636945b9eb',
-    youtubeId: 'uMAAN81NUl4',
-    thumbFrom: 'youtube', // mesma capa de antes
-    poster: './capas/casamento-grazi.jpg', // capa = o Depois do color
+    category: 'Sweet 15 film',
+    streamId: '7fc60480d966835d6532c10eadf92e03', // versão nova (02/12/2026)
+    youtubeId: 'X-CdVrMuhlw',
+    thumbFrom: 'youtube',
+    poster: './capas/xv-sofia.jpg', // capa = o Depois do color
     color: {
-      before: './color/Antes-CasamentoGrazi.png',
-      after:  './color/Depois-CasamentoGrazi.png',
+      before: './color/Antes-XVSofia.jpg',
+      after:  './color/Depois-XVSofia.jpg',
+      nodes:  './color/Node-XVSofia.png',
       powergrade: {
-        name: 'VCF PowerGrade V02',
-        url: 'https://vincentcolorfilm.com/products/vcf-powergrade-v02',
+        name: 'CinePrint Studio',
+        url: 'https://www.tombolles.net/cineprint-studio',
       },
-      breakdown: { streamId: 'f0a000100232ad45614997b60eafa9e8', youtubeId: 'XyllHy_dS2M' },
+      breakdown: { streamId: '890db37ff74564f1311d460a2f31a074', youtubeId: 'mTbsDhtG5I8' },
     },
-    description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
+    description: 'Edição e finalização para Capítulos Films.',
   },
   {
     title: 'Prof. Gilberto',
@@ -273,25 +274,24 @@ window.VIDEOS = [
     description: 'Trabalho de edição Real Time para o evento Vender é minha arte.\n\nrepresentando a Frame Company',
   },
   {
-    title: 'XV Sofia',
+    title: 'Aftermovie - Guará e Graziele',
     year: '2026',
-    category: 'Sweet 15 film',
-    streamId: 'db9f8aea1b6248950af86e22866f9619',
-    youtubeId: 'DW40zTzVE4c',
-    thumbFrom: 'youtube',
-    featured: false, // visível no "Ver tudo"
-    poster: './capas/xv-sofia.jpg', // capa = o Depois do color
+    category: 'Wedding film',
+    streamId: '9e9771ce9e088a4aa0f8ae636945b9eb',
+    youtubeId: 'uMAAN81NUl4',
+    thumbFrom: 'youtube', // mesma capa de antes
+    poster: './capas/casamento-grazi.jpg', // capa = o Depois do color
+    featured: false, // saiu da home (02/12/2026); segue no "Ver tudo"
     color: {
-      before: './color/Antes-XVSofia.jpg',
-      after:  './color/Depois-XVSofia.jpg',
-      nodes:  './color/Node-XVSofia.png',
+      before: './color/Antes-CasamentoGrazi.png',
+      after:  './color/Depois-CasamentoGrazi.png',
       powergrade: {
-        name: 'CinePrint Studio',
-        url: 'https://www.tombolles.net/cineprint-studio',
+        name: 'VCF PowerGrade V02',
+        url: 'https://vincentcolorfilm.com/products/vcf-powergrade-v02',
       },
-      breakdown: { streamId: '890db37ff74564f1311d460a2f31a074', youtubeId: 'mTbsDhtG5I8' },
+      breakdown: { streamId: 'f0a000100232ad45614997b60eafa9e8', youtubeId: 'XyllHy_dS2M' },
     },
-    description: 'Edição e finalização para Capítulos Films.',
+    description: 'Trabalho freelancer de edição para Frame Company.\nDireção, direção de fotografia e operação de câmera: Frame Company.',
   },
   {
     title: 'Batismo - Igreja ADPAZ',
