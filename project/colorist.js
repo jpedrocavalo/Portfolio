@@ -9,6 +9,9 @@
               Sem ele, vale o nome da pasta das fotos.
      hero   → opcional; o still do topo. Sem ele, usa a capa.
      client → opcional; linha pequena abaixo do nome.
+     transformations → opcional; os antes/depois do projeto. Com pelo
+              menos um, aparece a aba "Color transformation" abaixo do
+              topo. Ex.: [{ before: './color/x-antes.jpg', after: './color/x-depois.jpg' }]
 
      title  → nome que aparece ao passar o mouse na capa
      year   → ano, logo abaixo do nome
@@ -42,6 +45,9 @@ window.COLORIST = [
     title: 'Making Of da Noiva - Júlia e Ícaro',
     year: '2026',
     cover: './colorist/makingof-julia/capa.jpg',
+    transformations: [
+      { before: './color/Antes-Makingofjulia.png', after: './color/Depois-Makingofjulia.png' },
+    ],
     photos: [
       './colorist/makingof-julia/01.jpg',
       './colorist/makingof-julia/02.jpg',
@@ -64,6 +70,9 @@ window.COLORIST = [
     title: 'Trailer Casamento - Beatriz e Erick',
     year: '2026',
     cover: './colorist/Wedding-trailer/capa.jpg',
+    transformations: [
+      { before: './color/Antes-Trailercasamento.jpg', after: './color/Depois-Trailercasamento.jpg' },
+    ],
     photos: [
       './colorist/Wedding-trailer/01.jpg',
       './colorist/Wedding-trailer/02.jpg',
