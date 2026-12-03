@@ -67,6 +67,7 @@ function SiteHeader({ current, lang, setLang, onContactOpen, colorist }) {
   const items = colorist
     ? [
         { key: 'works', href: './colorist.html', label: N.works },
+        { key: 'transformation', href: './color-transformation.html', label: N.transformation },
         { key: 'about', href: './sobree.html', label: N.about },
       ]
     : [

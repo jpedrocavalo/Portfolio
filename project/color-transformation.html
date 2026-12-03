@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Color transformation — Jotap Colorist</title>
+<meta name="description" content="Antes e depois do tratamento de cor." />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+
+<!-- Preview ao compartilhar o link (WhatsApp, Instagram, LinkedIn...) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jotap Colorist" />
+<meta property="og:title" content="Color transformation — Jotap Colorist" />
+<meta property="og:description" content="Antes e depois do tratamento de cor." />
+<meta property="og:url" content="https://jotapfilms.com/color-transformation" />
+<meta property="og:image" content="https://jotapfilms.com/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; background: #f5f4f0; color: #111111; -webkit-font-smoothing: antialiased; font-family: 'Inter', system-ui, sans-serif; }
+  #root { width: 100%; }
+  a { color: inherit; }
+</style>
+
+<!-- React + Babel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Traduções, tema, mídia e os dados dos trabalhos (de onde saem os antes/depois) -->
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
+<script src="media.js"></script>
+<script src="videos.js"></script>
+<script src="shortform.js"></script>
+<script type="text/babel" src="site-chrome.jsx"></script>
+<script type="text/babel" src="contact-modal.jsx"></script>
+<script type="text/babel" src="color-section.jsx"></script>
+
+<script type="text/babel">
+const TH = window.THEME;
+const PALETTE = TH.palette;
+
+/* ════════════════════════════════════════════════════════════════
+   COLOR TRANSFORMATION — jotapfilms.com/color-transformation
+   --------------------------------------------------------------
+   Página do ramo de colorista: um antes/depois arrastável atrás do
+   outro, o mesmo comparador da página de cada vídeo.
+
+   Não tem lista própria: junta sozinha todo trabalho visível de
+   videos.js e shortform.js que tenha color.before E color.after
+   (ou color.comparisons). Subiu as imagens de color de um trabalho,
+   ele já aparece aqui. Pra tirar um daqui sem tirar do site, ponha
+   `semTransformation: true` dentro do color dele.
+   ════════════════════════════════════════════════════════════════ */
+
+function juntaComparacoes() {
+  const fontes = [...(window.VIDEOS || []), ...(window.SHORTFORM || [])];
+  const vistos = new Set();
+  const lista = [];
+  for (const item of fontes) {
+    const c = item && item.color;
+    if (!c || item.hidden || c.semTransformation) continue;
+    const pares = (c.comparisons && c.comparisons.length)
+      ? c.comparisons
+      : [{ label: '', before: c.before, after: c.after }];
+    for (const p of pares) {
+      if (!p.before || !p.after) continue;
+      // O mesmo trabalho pode estar em videos.js e shortform.js
+      const chave = p.before + '|' + p.after;
+      if (vistos.has(chave)) continue;
+      vistos.add(chave);
+      lista.push({ item, par: p, color: c });
+    }
+  }
+  return lista;
+}
+const COMPARACOES = juntaComparacoes();
+
+function Comparacao({ item, par, color, isMobile, lang }) {
+  const T = window.I18N[lang];
+  const t = T.colorGrade;
+  const BeforeAfterSlider = window.BeforeAfterSlider;
+  const CreditoBase = window.CreditoBase;
+  const titulo = window.tText(lang, item.title);
+  const categoria = item.category ? window.tCategory(lang, item.category) : window.tText(lang, item.subtitle);
+  return (
+    <article style={{ minWidth: 0 }}>
+      <BeforeAfterSlider
+        before={par.before}
+        after={par.after}
+        labelBefore={t.before}
+        labelAfter={t.after}
+        isMobile={isMobile}
+      />
+      <div style={{
+        display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
+        gap: 16, marginTop: 12,
+      }}>
+        <div style={{ fontSize: isMobile ? 14 : 15, fontWeight: 500, lineHeight: 1.3, color: PALETTE.fg }}>
+          {titulo}{par.label ? ` · ${par.label}` : ''}
+        </div>
+        <div style={{ ...TH.label, whiteSpace: 'nowrap' }}>
+          {[categoria, item.year].filter(Boolean).join(' · ')}
+        </div>
+      </div>
+      <CreditoBase label={t.powergrade} item={color.powergrade} primeiro />
+      <CreditoBase label={t.lut} item={color.lut} />
+    </article>
+  );
+}
+
+function App() {
+  const isMobile = window.useIsMobile();
+  const [lang, setLangState] = React.useState(window.getInitialLang());
+  const setLang = (next) => { setLangState(next); window.persistLang(next); };
+  const T = window.I18N[lang];
+  const tt = T.transformation;
+  const [contactOpen, setContactOpen] = React.useState(false);
+  const ContactModal = window.ContactModal;
+  const Seta = window.Seta;
+
+  return (
+    <div style={{ width: '100%' }}>
+      {ContactModal && <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} lang={lang} email="colorist@jotapfilms.com" instagram="jotapcolorist" />}
+      <window.SiteHeader current="transformation" colorist lang={lang} setLang={setLang} onContactOpen={() => setContactOpen(true)} />
+
+      {/* Abertura */}
+      <section style={{
+        padding: isMobile ? '104px 20px 36px' : '150px 40px 56px',
+        display: 'grid',
+        gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
+        gap: isMobile ? 24 : 40,
+        alignItems: 'end',
+      }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <Seta size={isMobile ? 22 : 28} />
+            <span style={TH.pill}>{tt.smallLabel}</span>
+          </div>
+          <h1 style={{ ...TH.heading(isMobile ? 'clamp(40px, 11vw, 64px)' : 'clamp(56px, 6.2vw, 108px)'), marginTop: isMobile ? 20 : 28 }}>
+            {tt.heading}
+          </h1>
+        </div>
+        <div>
+          <div style={{ ...TH.label, marginBottom: 8 }}>{T.home.descriptionLabel}</div>
+          <p style={{ ...TH.body(isMobile ? 14 : 15), maxWidth: 560 }}>{tt.intro}</p>
+        </div>
+      </section>
+
+      {/* Os antes/depois, dois por linha no desktop */}
+      <section style={{ padding: isMobile ? '0 20px 72px' : '0 40px 120px' }}>
+        <div style={{
+          borderTop: `1px solid ${PALETTE.line}`,
+          paddingTop: isMobile ? 20 : 28,
+          display: 'grid',
+          gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))',
+          columnGap: 32,
+          rowGap: isMobile ? 40 : 64,
+          alignItems: 'start',
+        }}>
+          {COMPARACOES.map((c, i) => (
+            <Comparacao key={i} {...c} isMobile={isMobile} lang={lang} />
+          ))}
+        </div>
+        {!COMPARACOES.length && (
+          <div style={{ ...TH.label, padding: '48px 0' }}>{tt.empty}</div>
+        )}
+      </section>
+
+      <window.ContactCta lang={lang} isMobile={isMobile} email="colorist@jotapfilms.com" instagram="jotapcolorist" />
+      <window.SiteFooter colorist lang={lang} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

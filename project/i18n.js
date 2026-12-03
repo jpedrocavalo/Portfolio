@@ -14,6 +14,7 @@ window.I18N = {
       color:   'Color',
 
       works:   'Trabalhos',
+      transformation: 'Color transformation',
       about:   'Sobre',
       contact: 'Contato',
     },
@@ -154,6 +155,14 @@ window.I18N = {
       description:  'O tratamento de cor que dá unidade e caráter ao seu material. Parceria de color para produtoras de casamentos e eventos que querem a mesma imagem do primeiro ao último take.',
     },
 
+    // ── Página Color transformation (color-transformation.html) ──
+    transformation: {
+      smallLabel: 'Antes · Depois',
+      heading:    'Color transformation.',
+      intro:      'O material como saiu da câmera e como ficou depois do tratamento de cor. Arraste a divisória de cada imagem para comparar.',
+      empty:      'Comparações sendo adicionadas, em breve',
+    },
+
     // ── Página de short-form ──
     shortform: {
       smallLabel: 'Vertical · Reels · Social',
@@ -172,6 +181,7 @@ window.I18N = {
       color:   'Color',
 
       works:   'Work',
+      transformation: 'Color transformation',
       about:   'About',
       contact: 'Contact',
     },
@@ -295,6 +305,13 @@ window.I18N = {
       servicesLabel:'Services',
       services:     ['Colour grading', 'Look development', 'Camera matching'],
       description:  'The grade that gives your footage one voice and a character of its own. Colour partnership for wedding and event production companies that want the same image from the first shot to the last.',
+    },
+
+    transformation: {
+      smallLabel: 'Before · After',
+      heading:    'Color transformation.',
+      intro:      'The footage straight out of camera and after the color grade. Drag the divider on each image to compare.',
+      empty:      'Comparisons being added, coming soon',
     },
 
     shortform: {

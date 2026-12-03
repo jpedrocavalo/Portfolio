@@ -366,3 +366,6 @@ function ColorSection({ color, isMobile, lang, compact, noHeading }) {
 
 
 window.ColorSection = ColorSection;
+// Usados também na página Color transformation (color-transformation.html)
+window.BeforeAfterSlider = BeforeAfterSlider;
+window.CreditoBase = CreditoBase;
