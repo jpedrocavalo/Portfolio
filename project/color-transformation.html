@@ -109,7 +109,6 @@ function Comparacao({ item, par, color, isMobile, lang }) {
   const T = window.I18N[lang];
   const t = T.colorGrade;
   const BeforeAfterSlider = window.BeforeAfterSlider;
-  const CreditoBase = window.CreditoBase;
   return (
     <article style={{ minWidth: 0 }}>
       <BeforeAfterSlider
@@ -119,9 +118,8 @@ function Comparacao({ item, par, color, isMobile, lang }) {
         labelAfter={t.after}
         isMobile={isMobile}
         semEtiquetas
+        larguraCheia
       />
-      <CreditoBase label={t.powergrade} item={color.powergrade} primeiro />
-      <CreditoBase label={t.lut} item={color.lut} />
     </article>
   );
 }
