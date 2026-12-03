@@ -110,7 +110,8 @@ function Comparacao({ item, par, color, isMobile, lang }) {
   const t = T.colorGrade;
   const BeforeAfterSlider = window.BeforeAfterSlider;
   return (
-    <article style={{ minWidth: 0 }}>
+    // Todas com a mesma largura, menor que a tela, centralizadas
+    <article style={{ minWidth: 0, width: '100%', maxWidth: 960, margin: '0 auto' }}>
       <BeforeAfterSlider
         before={par.before}
         after={par.after}
