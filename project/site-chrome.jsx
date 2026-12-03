@@ -42,10 +42,11 @@ function Seta({ size }) {
   );
 }
 
-function NavItem({ href, label, active, last, onClick }) {
+function NavItem({ href, label, active, last, onClick, cores }) {
   const [hover, setHover] = React.useState(false);
+  const c = cores || CH_P;
   const style = {
-    color: active || hover ? CH_P.fg : CH_P.muted,
+    color: active || hover ? c.fg : c.muted,
     fontWeight: active ? 600 : 400,
     textDecoration: 'none',
     cursor: 'pointer',
@@ -57,8 +58,21 @@ function NavItem({ href, label, active, last, onClick }) {
     : <span onClick={onClick} style={style} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>{inner}</span>;
 }
 
-function SiteHeader({ current, lang, setLang, onContactOpen, colorist }) {
+// escuro: versão pra página de fundo preto (projeto de colorista). Começa
+// transparente por cima da foto e escurece ao rolar.
+const CORES_ESCURO = { fg: '#ffffff', muted: 'rgba(255,255,255,0.6)' };
+
+function SiteHeader({ current, lang, setLang, onContactOpen, colorist, escuro }) {
   const isMobile = useIsMobile();
+  const P = escuro ? CORES_ESCURO : CH_P;
+  const [rolou, setRolou] = React.useState(false);
+  React.useEffect(() => {
+    if (!escuro) return;
+    const f = () => setRolou(window.scrollY > 40);
+    f();
+    window.addEventListener('scroll', f, { passive: true });
+    return () => window.removeEventListener('scroll', f);
+  }, [escuro]);
   const N = window.I18N[lang].nav;
   // O site tem dois ramos que não se cruzam. No de editor, 'Trabalhos' é
   // a home; no de colorista (colorist=true), é o feed de color, e 'Sobre'
@@ -82,7 +96,7 @@ function SiteHeader({ current, lang, setLang, onContactOpen, colorist }) {
       onClick={() => setLang(code)}
       style={{
         cursor: 'pointer',
-        color: lang === code ? CH_P.fg : CH_P.muted,
+        color: lang === code ? P.fg : P.muted,
         fontWeight: lang === code ? 600 : 400,
         transition: 'color 0.2s',
       }}
@@ -93,7 +107,7 @@ function SiteHeader({ current, lang, setLang, onContactOpen, colorist }) {
     <div style={{ display: 'flex', gap: 6 }}>
       {shown.map((it, i) => (
         <NavItem key={it.key} href={it.href} label={it.label}
-          active={it.key === current} last={i === shown.length - 1} />
+          active={it.key === current} last={i === shown.length - 1} cores={P} />
       ))}
     </div>
   );
@@ -104,12 +118,13 @@ function SiteHeader({ current, lang, setLang, onContactOpen, colorist }) {
       padding: isMobile ? '16px 20px' : '20px 40px',
       display: 'flex', justifyContent: 'space-between', alignItems: 'center',
       fontFamily: CH_F.sans, fontSize: 13, lineHeight: 1,
-      color: CH_P.fg,
-      background: 'rgba(245,244,240,0.86)',
-      backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+      color: P.fg,
+      background: escuro ? (rolou ? 'rgba(10,10,10,0.72)' : 'transparent') : 'rgba(245,244,240,0.86)',
+      backdropFilter: escuro && !rolou ? 'none' : 'blur(14px)', WebkitBackdropFilter: escuro && !rolou ? 'none' : 'blur(14px)',
+      transition: 'background 0.3s',
     }}>
       <a href={inicio} style={{
-        fontWeight: 600, color: CH_P.fg, textDecoration: 'none', letterSpacing: '-0.01em',
+        fontWeight: 600, color: P.fg, textDecoration: 'none', letterSpacing: '-0.01em',
       }}>{colorist ? 'Jotap Colorist' : 'Jotap Films'}<sup style={{ fontSize: 8, marginLeft: 1, fontWeight: 500 }}>®</sup></a>
 
       {!isMobile && (
@@ -121,7 +136,7 @@ function SiteHeader({ current, lang, setLang, onContactOpen, colorist }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: isMobile ? 16 : 28 }}>
         {isMobile && nav}
         <span style={{ display: 'flex', gap: 5, fontSize: 11 }}>
-          {langBtn('pt')}<span style={{ color: CH_P.muted }}>/</span>{langBtn('en')}
+          {langBtn('pt')}<span style={{ color: P.muted }}>/</span>{langBtn('en')}
         </span>
         {!isMobile && (
           <span onClick={onContactOpen} style={{ cursor: 'pointer', fontWeight: 500 }}>{N.contact}</span>

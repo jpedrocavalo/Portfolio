@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jotap Colorist</title>
+<meta name="description" content="Projeto de color grading." />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jotap Colorist" />
+<meta property="og:title" content="Jotap Colorist" />
+<meta property="og:description" content="Projeto de color grading." />
+<meta property="og:image" content="https://jotapfilms.com/og.jpg" />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  * { box-sizing: border-box; }
+  /* Fundo preto: é onde a cor dos stills se lê melhor */
+  html, body { margin: 0; padding: 0; width: 100%; background: #0a0a0a; color: #fff; -webkit-font-smoothing: antialiased; font-family: 'Inter', system-ui, sans-serif; }
+  #root { width: 100%; }
+  a { color: inherit; }
+</style>
+
+<!-- React + Babel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<div id="root"></div>
+
+<script src="i18n.js"></script>
+<script src="theme.js"></script>
+<script src="colorist.js"></script>
+<script type="text/babel" src="site-chrome.jsx"></script>
+<script type="text/babel" src="contact-modal.jsx"></script>
+
+<script type="text/babel">
+const TH = window.THEME;
+const FONTS = TH.fonts;
+
+/* ════════════════════════════════════════════════════════════════
+   PROJETO DE COLORISTA — jotapfilms.com/colorist-project?w=<slug>
+   --------------------------------------------------------------
+   Abre ao clicar numa capa do feed (colorist.html). Fundo preto,
+   um still tomando a tela com o nome do projeto por cima e, abaixo,
+   os stills um embaixo do outro, alternando larguras.
+
+   Dados em colorist.js:
+     slug   → o pedaço da URL (?w=...). Sem ele, vale o nome da pasta
+              das fotos (./colorist/<pasta>/capa.jpg → <pasta>).
+     hero   → o still do topo. Sem ele, usa a capa (cover).
+     client → linha pequena abaixo do nome (opcional).
+     photos → os stills, na ordem.
+   ════════════════════════════════════════════════════════════════ */
+
+const TRABALHOS = (window.COLORIST || []).filter((t) => !t.hidden);
+window.slugDoTrabalho = window.slugDoTrabalho || ((t) => t.slug || ((t.cover || '').split('/').slice(-2, -1)[0]) || '');
+const pedido = new URLSearchParams(location.search).get('w');
+const TRABALHO = TRABALHOS.find((t) => window.slugDoTrabalho(t) === pedido);
+// Link quebrado ou sem ?w=: volta pro feed
+if (!TRABALHO) location.replace('./colorist.html');
+
+// Ritmo das larguras no desktop, como na referência: uns mais estreitos,
+// outros mais largos, sempre centralizados.
+const LARGURAS = ['50%', '50%', '62%', '62%', '62%'];
+
+// ─── Visor: um still por vez, setas do teclado ou arrasto ──────
+function Visor({ fotos, indice, titulo, onFechar, onIr, isMobile }) {
+  const toqueX = React.useRef(null);
+  React.useEffect(() => {
+    if (indice === null) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onFechar();
+      if (e.key === 'ArrowRight') { onIr(1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { onIr(-1); e.preventDefault(); }
+    };
+    document.addEventListener('keydown', onKey);
+    const antes = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = antes; };
+  }, [indice, onFechar, onIr]);
+
+  if (indice === null) return null;
+
+  const botao = (extra) => ({
+    position: 'fixed', zIndex: 2,
+    width: 44, height: 44, borderRadius: 22,
+    border: '1px solid rgba(255,255,255,0.25)',
+    background: 'rgba(255,255,255,0.08)', color: '#fff',
+    fontSize: 18, lineHeight: 1, cursor: 'pointer',
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    transition: 'background 0.2s',
+    ...extra,
+  });
+  const aceso = (e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.2)');
+  const apagado = (e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.08)');
+
+  return (
+    <div
+      onClick={onFechar}
+      onTouchStart={(e) => { toqueX.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        if (toqueX.current === null) return;
+        const d = e.changedTouches[0].clientX - toqueX.current;
+        if (Math.abs(d) > 50) onIr(d < 0 ? 1 : -1);
+        toqueX.current = null;
+      }}
+      style={{
+        position: 'fixed', inset: 0, zIndex: 300,
+        background: 'rgba(5,5,5,0.97)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        padding: isMobile ? '64px 12px' : '72px 88px',
+        touchAction: 'pan-y',
+      }}
+    >
+      <button onClick={(e) => { e.stopPropagation(); onFechar(); }}
+        style={botao({ top: isMobile ? 16 : 24, right: isMobile ? 16 : 28 })}
+        onMouseEnter={aceso} onMouseLeave={apagado}
+      >×</button>
+      {!isMobile && fotos.length > 1 && (
+        <>
+          <button onClick={(e) => { e.stopPropagation(); onIr(-1); }}
+            style={botao({ left: 24, top: '50%', marginTop: -22 })}
+            onMouseEnter={aceso} onMouseLeave={apagado}
+          >‹</button>
+          <button onClick={(e) => { e.stopPropagation(); onIr(1); }}
+            style={botao({ right: 24, top: '50%', marginTop: -22 })}
+            onMouseEnter={aceso} onMouseLeave={apagado}
+          >›</button>
+        </>
+      )}
+      <img
+        src={fotos[indice]}
+        alt={`${titulo} ${indice + 1}`}
+        onClick={(e) => e.stopPropagation()}
+        style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', display: 'block' }}
+      />
+      <div style={{
+        position: 'fixed', bottom: isMobile ? 20 : 28, left: 0, right: 0,
+        textAlign: 'center', fontFamily: FONTS.sans, fontSize: 12,
+        color: 'rgba(255,255,255,0.6)', pointerEvents: 'none',
+      }}>
+        {indice + 1} / {fotos.length}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const isMobile = window.useIsMobile();
+  const [lang, setLangState] = React.useState(window.getInitialLang());
+  const setLang = (next) => { setLangState(next); window.persistLang(next); };
+  const [contactOpen, setContactOpen] = React.useState(false);
+  const [foto, setFoto] = React.useState(null);
+  const ContactModal = window.ContactModal;
+
+  const item = TRABALHO;
+  const fotos = (item && item.photos) || [];
+  const irFoto = React.useCallback((passo) => {
+    setFoto((i) => (i === null ? null : (i + passo + fotos.length) % fotos.length));
+  }, [fotos.length]);
+  const fecharFoto = React.useCallback(() => setFoto(null), []);
+
+  const titulo = item ? window.tText(lang, item.title) : '';
+  React.useEffect(() => { if (titulo) document.title = `${titulo} — Jotap Colorist`; }, [titulo]);
+  if (!item) return null;
+
+  const hero = item.hero || item.cover;
+  const subtitulo = [item.client && window.tText(lang, item.client), item.year].filter(Boolean).join(' · ');
+
+  return (
+    <div style={{ width: '100%' }}>
+      {ContactModal && <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} lang={lang} email="colorist@jotapfilms.com" instagram="jotapcolorist" />}
+      <window.SiteHeader current="works" colorist escuro lang={lang} setLang={setLang} onContactOpen={() => setContactOpen(true)} />
+
+      {/* Topo: o still tomando a tela, com o nome por cima */}
+      <section style={{
+        position: 'relative',
+        height: isMobile ? '78svh' : '100svh',
+        minHeight: isMobile ? 420 : 560,
+        overflow: 'hidden',
+        background: '#000',
+      }}>
+        {hero && (
+          <img src={hero} alt={titulo}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+        )}
+        {/* Escurece em cima (menu) e embaixo (nome) pra o texto ler em qualquer still */}
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%)',
+        }} />
+        <div style={{
+          position: 'absolute', left: 0, right: 0,
+          bottom: isMobile ? 40 : 72,
+          padding: isMobile ? '0 20px' : '0 40px',
+          textAlign: 'center',
+        }}>
+          <h1 style={{
+            margin: 0,
+            fontFamily: FONTS.sans,
+            fontWeight: 700,
+            fontSize: isMobile ? 'clamp(24px, 7vw, 36px)' : 'clamp(32px, 3.4vw, 56px)',
+            letterSpacing: '-0.01em',
+            lineHeight: 1.05,
+            textTransform: 'uppercase',
+            color: '#fff',
+            textShadow: '0 2px 24px rgba(0,0,0,0.35)',
+          }}>{titulo}</h1>
+          {subtitulo && (
+            <div style={{
+              marginTop: 10, fontFamily: FONTS.sans, fontSize: isMobile ? 11 : 12,
+              letterSpacing: '0.08em', textTransform: 'uppercase',
+              color: 'rgba(255,255,255,0.75)',
+            }}>{subtitulo}</div>
+          )}
+        </div>
+      </section>
+
+      {/* Os stills, um embaixo do outro, alternando larguras */}
+      <section style={{
+        display: 'flex', flexDirection: 'column', alignItems: 'center',
+        gap: isMobile ? 16 : 'clamp(28px, 3.2vw, 56px)',
+        padding: isMobile ? '16px 12px 64px' : 'clamp(28px, 3.2vw, 56px) 40px 120px',
+      }}>
+        {fotos.map((src, i) => (
+          <img
+            key={i}
+            src={src}
+            alt={`${titulo} ${i + 1}`}
+            loading={i < 2 ? 'eager' : 'lazy'}
+            onClick={() => setFoto(i)}
+            style={{
+              display: 'block',
+              width: isMobile ? '100%' : LARGURAS[i % LARGURAS.length],
+              height: 'auto',
+              cursor: 'zoom-in',
+            }}
+          />
+        ))}
+      </section>
+
+      {/* Contato e rodapé no claro do resto do site */}
+      <div style={{ background: TH.palette.bg, color: TH.palette.fg }}>
+        <window.ContactCta lang={lang} isMobile={isMobile} email="colorist@jotapfilms.com" instagram="jotapcolorist" />
+        <window.SiteFooter colorist lang={lang} />
+      </div>
+
+      <Visor fotos={fotos} indice={foto} titulo={titulo}
+        onFechar={fecharFoto} onIr={irFoto} isMobile={isMobile} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+</body>
+</html>

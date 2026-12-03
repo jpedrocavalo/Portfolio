@@ -2,7 +2,13 @@
    PORTFÓLIO DE COLOR — o feed da página jotapfilms.com/colorist
    --------------------------------------------------------------
    Cada item é um trabalho. Na primeira tela ele vira uma capa no
-   feed; ao clicar, abre uma galeria só com as fotos dele.
+   feed; ao clicar, abre a página do projeto (colorist-project.html):
+   fundo preto, um still grande com o nome e os stills abaixo.
+
+     slug   → opcional; o endereço vira colorist-project?w=<slug>.
+              Sem ele, vale o nome da pasta das fotos.
+     hero   → opcional; o still do topo. Sem ele, usa a capa.
+     client → opcional; linha pequena abaixo do nome.
 
      title  → nome que aparece ao passar o mouse na capa
      year   → ano, logo abaixo do nome
