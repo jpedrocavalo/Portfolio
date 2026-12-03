@@ -152,6 +152,7 @@ window.I18N = {
       role:         'Colorista',
       servicesLabel:'Serviços',
       services:     ['Tratamento de cor', 'Criação de look', 'Equalização de câmeras'],
+      backHome:          '← Voltar para o início',
       tabStills:         'Stills',
       tabTransformation: 'Color transformation',
       description:  'O tratamento de cor que dá unidade e caráter ao seu material. Parceria de color para produtoras de casamentos e eventos que querem a mesma imagem do primeiro ao último take.',
@@ -300,6 +301,7 @@ window.I18N = {
     },
 
     colorist: {
+      backHome:          '← Back to home',
       tabStills:         'Stills',
       tabTransformation: 'Color transformation',
       label:        'Colorist',
