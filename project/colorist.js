@@ -61,7 +61,7 @@ window.COLORIST = [
     ],
   },
   {
-    title: 'Wedding Trailer',
+    title: 'Trailer Casamento - Beatriz e Erick',
     year: '2026',
     cover: './colorist/Wedding-trailer/capa.jpg',
     photos: [
