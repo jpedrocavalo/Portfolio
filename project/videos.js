@@ -285,6 +285,7 @@ window.VIDEOS = [
     color: {
       before: './color/Antes-CasamentoGrazi.png',
       after:  './color/Depois-CasamentoGrazi.png',
+      semTransformation: true, // fora da página Color transformation
       powergrade: {
         name: 'VCF PowerGrade V02',
         url: 'https://vincentcolorfilm.com/products/vcf-powergrade-v02',
