@@ -52,7 +52,7 @@ function ContactModal({ open, onClose, lang, email = 'contato@jotapfilms.com' })
       onClick={onClose}
       style={{
         position: 'fixed', inset: 0, zIndex: 300,
-        background: 'rgba(245,244,240,0.9)',
+        background: P.overlay,
         backdropFilter: 'blur(28px)',
         WebkitBackdropFilter: 'blur(28px)',
         display: 'flex', flexDirection: 'column',

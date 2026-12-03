@@ -37,6 +37,7 @@
 <div id="root"></div>
 
 <script src="i18n.js"></script>
+<script>window.TEMA = 'escuro';</script>
 <script src="theme.js"></script>
 <script src="colorist.js"></script>
 <script type="text/babel" src="site-chrome.jsx"></script>
@@ -181,11 +182,11 @@ function App() {
       {ContactModal && <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} lang={lang} email="colorist@jotapfilms.com" instagram="jotapcolorist" />}
       <window.SiteHeader current="works" colorist escuro lang={lang} setLang={setLang} onContactOpen={() => setContactOpen(true)} />
 
-      {/* Topo: o still tomando a tela, com o nome por cima */}
+      {/* Topo: o still em 2/3 da altura da tela, com o nome no meio exato */}
       <section style={{
         position: 'relative',
-        height: isMobile ? '78svh' : '100svh',
-        minHeight: isMobile ? 420 : 560,
+        height: isMobile ? '56svh' : '66.667svh',
+        minHeight: isMobile ? 340 : 420,
         overflow: 'hidden',
         background: '#000',
       }}>
@@ -196,11 +197,22 @@ function App() {
         {/* Escurece em cima (menu) e embaixo (nome) pra o texto ler em qualquer still */}
         <div style={{
           position: 'absolute', inset: 0,
-          background: 'linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 100%)',
+          background: 'linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.25) 25%, rgba(0,0,0,0.25) 100%)',
         }} />
+        {/* Voltar pro feed */}
+        <a href="./colorist.html" style={{
+          position: 'absolute', zIndex: 1,
+          top: isMobile ? 60 : 72, left: isMobile ? 20 : 40,
+          fontFamily: FONTS.sans, fontSize: 12, fontWeight: 500,
+          color: 'rgba(255,255,255,0.8)', textDecoration: 'none',
+          transition: 'color 0.2s',
+        }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
+          onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.8)')}
+        >{window.I18N[lang].backToWorks}</a>
         <div style={{
-          position: 'absolute', left: 0, right: 0,
-          bottom: isMobile ? 40 : 72,
+          position: 'absolute', inset: 0,
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
           padding: isMobile ? '0 20px' : '0 40px',
           textAlign: 'center',
         }}>
@@ -248,11 +260,8 @@ function App() {
         ))}
       </section>
 
-      {/* Contato e rodapé no claro do resto do site */}
-      <div style={{ background: TH.palette.bg, color: TH.palette.fg }}>
-        <window.ContactCta lang={lang} isMobile={isMobile} email="colorist@jotapfilms.com" instagram="jotapcolorist" />
-        <window.SiteFooter colorist lang={lang} />
-      </div>
+      <window.ContactCta lang={lang} isMobile={isMobile} email="colorist@jotapfilms.com" instagram="jotapcolorist" />
+      <window.SiteFooter colorist lang={lang} />
 
       <Visor fotos={fotos} indice={foto} titulo={titulo}
         onFechar={fecharFoto} onIr={irFoto} isMobile={isMobile} />

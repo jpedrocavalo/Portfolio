@@ -8,8 +8,24 @@
    Estilo: fundo claro, tipografia sem serifa, rótulos pequenos em
    cinza. Sem cor de destaque: hover é cinza.
    ════════════════════════════════════════════════════════════════ */
+// Tema escuro: o ramo de colorista põe window.TEMA = 'escuro' antes de
+// carregar este arquivo, e o site inteiro (cabeçalho, contato, rodapé,
+// modal) vira preto sem mexer nos componentes.
 (function () {
-  const palette = {
+  const escuro = window.TEMA === 'escuro';
+  const palette = escuro ? {
+    bg:       '#0a0a0a',
+    surface:  '#1a1a1a',
+    fg:       '#f2f1ec',
+    muted:    '#8c8b86',
+    line:     'rgba(242,241,236,0.18)',
+    lineSoft: 'rgba(242,241,236,0.09)',
+    accent:   '#8c8b86',
+    chrome:   'rgba(10,10,10,0.82)',   // fundo do cabeçalho fixo
+    overlay:  'rgba(10,10,10,0.92)',   // fundo do modal de contato
+    hoverFilled: '#d6d5d0',            // botão cheio no hover
+    escuro: true,
+  } : {
     bg:       '#f5f4f0',            // papel: quase branco, um toque quente
     surface:  '#e9e8e3',            // moldura vazia, placeholder de capa
     fg:       '#111111',
@@ -17,6 +33,9 @@
     line:     'rgba(17,17,17,0.14)', // hairline padrão
     lineSoft: 'rgba(17,17,17,0.08)', // hairline entre seções
     accent:   '#7c7c77',            // hover de links: o mesmo cinza dos rótulos
+    chrome:   'rgba(245,244,240,0.86)',
+    overlay:  'rgba(245,244,240,0.9)',
+    hoverFilled: '#333',
   };
 
   const sans = '"Inter", "Helvetica Neue", Helvetica, Arial, sans-serif';

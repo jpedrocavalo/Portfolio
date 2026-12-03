@@ -119,7 +119,7 @@ function SiteHeader({ current, lang, setLang, onContactOpen, colorist, escuro })
       display: 'flex', justifyContent: 'space-between', alignItems: 'center',
       fontFamily: CH_F.sans, fontSize: 13, lineHeight: 1,
       color: P.fg,
-      background: escuro ? (rolou ? 'rgba(10,10,10,0.72)' : 'transparent') : 'rgba(245,244,240,0.86)',
+      background: escuro ? (rolou ? 'rgba(10,10,10,0.72)' : 'transparent') : CH_P.chrome,
       backdropFilter: escuro && !rolou ? 'none' : 'blur(14px)', WebkitBackdropFilter: escuro && !rolou ? 'none' : 'blur(14px)',
       transition: 'background 0.3s',
     }}>
@@ -150,7 +150,7 @@ function PillButton({ href, filled, children }) {
   const [hover, setHover] = React.useState(false);
   const base = TH.button(filled);
   const style = hover
-    ? { ...base, background: filled ? '#333' : CH_P.fg, borderColor: filled ? '#333' : CH_P.fg, color: CH_P.bg }
+    ? { ...base, background: filled ? CH_P.hoverFilled : CH_P.fg, borderColor: filled ? CH_P.hoverFilled : CH_P.fg, color: CH_P.bg }
     : base;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" style={style}

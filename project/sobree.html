@@ -25,7 +25,7 @@
 
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; width: 100%; background: #f5f4f0; color: #111111; -webkit-font-smoothing: antialiased; font-family: 'Inter', system-ui, sans-serif; }
+  html, body { margin: 0; padding: 0; width: 100%; background: #0a0a0a; color: #f2f1ec; -webkit-font-smoothing: antialiased; font-family: 'Inter', system-ui, sans-serif; }
   #root { width: 100%; }
   a { color: inherit; }
 </style>
@@ -41,6 +41,7 @@
 
 <!-- Traduções compartilhadas (script normal, roda antes do Babel) -->
 <script src="i18n.js"></script>
+<script>window.TEMA = 'escuro';</script>
 <script src="theme.js"></script>
 <script type="text/babel" src="site-chrome.jsx"></script>
 <script type="text/babel" src="contact-modal.jsx"></script>
@@ -91,7 +92,7 @@ function BioSection({ lang, isMobile }) {
         {/* Botão "Ver trabalho" */}
         <a
           href="./colorist.html"
-          style={{ ...TH.button(true), marginTop: 32, ...(hover ? { background: '#333', borderColor: '#333' } : {}) }}
+          style={{ ...TH.button(true), marginTop: 32, ...(hover ? { background: PALETTE.hoverFilled, borderColor: PALETTE.hoverFilled } : {}) }}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
         >
