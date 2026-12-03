@@ -85,7 +85,8 @@ function ColorSlot({ label, src, alt, ratio, isMobile, soonLabel, fit }) {
 
 // Comparador antes/depois: as duas imagens sobrepostas, com uma divisória
 // arrastável. A da esquerda é o "antes", recortada até a posição da alça.
-function BeforeAfterSlider({ before, after, labelBefore, labelAfter, isMobile }) {
+// semEtiquetas: tira os rótulos Antes/Depois de cima da imagem.
+function BeforeAfterSlider({ before, after, labelBefore, labelAfter, isMobile, semEtiquetas }) {
   const [pos, setPos] = React.useState(50);
   // O ref é a fonte da verdade do arrasto; o state só muda o cursor.
   // Depender do state aqui abriria uma corrida: entre soltar e o React
@@ -173,8 +174,8 @@ function BeforeAfterSlider({ before, after, labelBefore, labelAfter, isMobile })
         style={{ ...imgStyle, clipPath: `inset(0 ${100 - pos}% 0 0)` }}
       />
 
-      <div style={tag('left')}>{labelBefore}</div>
-      <div style={tag('right')}>{labelAfter}</div>
+      {!semEtiquetas && <div style={tag('left')}>{labelBefore}</div>}
+      {!semEtiquetas && <div style={tag('right')}>{labelAfter}</div>}
 
       {/* Divisória */}
       <div style={{

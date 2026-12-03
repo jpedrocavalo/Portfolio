@@ -62,7 +62,7 @@ const PALETTE = TH.palette;
    Não tem lista própria: junta sozinha todo trabalho visível de
    videos.js e shortform.js que tenha color.before E color.after
    (ou color.comparisons). Subiu as imagens de color de um trabalho,
-   ele já aparece aqui. Pra tirar um daqui sem tirar do site, ponha
+   ele já aparece aqui (só os deitados; vertical fica de fora). Pra tirar um daqui sem tirar do site, ponha
    `semTransformation: true` dentro do color dele.
    ════════════════════════════════════════════════════════════════ */
 
@@ -89,13 +89,27 @@ function juntaComparacoes() {
 }
 const COMPARACOES = juntaComparacoes();
 
+// Só entram imagens deitadas: vertical (largura < altura) fica de fora.
+function useDeitada(src) {
+  const [ok, setOk] = React.useState(null);
+  React.useEffect(() => {
+    let vivo = true;
+    const im = new Image();
+    im.onload = () => { if (vivo) setOk(im.naturalWidth >= im.naturalHeight); };
+    im.onerror = () => { if (vivo) setOk(false); };
+    im.src = src;
+    return () => { vivo = false; };
+  }, [src]);
+  return ok;
+}
+
 function Comparacao({ item, par, color, isMobile, lang }) {
+  const deitada = useDeitada(par.after);
+  if (!deitada) return null;
   const T = window.I18N[lang];
   const t = T.colorGrade;
   const BeforeAfterSlider = window.BeforeAfterSlider;
   const CreditoBase = window.CreditoBase;
-  const titulo = window.tText(lang, item.title);
-  const categoria = item.category ? window.tCategory(lang, item.category) : window.tText(lang, item.subtitle);
   return (
     <article style={{ minWidth: 0 }}>
       <BeforeAfterSlider
@@ -104,18 +118,8 @@ function Comparacao({ item, par, color, isMobile, lang }) {
         labelBefore={t.before}
         labelAfter={t.after}
         isMobile={isMobile}
+        semEtiquetas
       />
-      <div style={{
-        display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-        gap: 16, marginTop: 12,
-      }}>
-        <div style={{ fontSize: isMobile ? 14 : 15, fontWeight: 500, lineHeight: 1.3, color: PALETTE.fg }}>
-          {titulo}{par.label ? ` · ${par.label}` : ''}
-        </div>
-        <div style={{ ...TH.label, whiteSpace: 'nowrap' }}>
-          {[categoria, item.year].filter(Boolean).join(' · ')}
-        </div>
-      </div>
       <CreditoBase label={t.powergrade} item={color.powergrade} primeiro />
       <CreditoBase label={t.lut} item={color.lut} />
     </article>
@@ -160,15 +164,14 @@ function App() {
         </div>
       </section>
 
-      {/* Os antes/depois, dois por linha no desktop */}
+      {/* Os antes/depois, um por vez, um embaixo do outro */}
       <section style={{ padding: isMobile ? '0 20px 72px' : '0 40px 120px' }}>
         <div style={{
           borderTop: `1px solid ${PALETTE.line}`,
           paddingTop: isMobile ? 20 : 28,
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))',
-          columnGap: 32,
-          rowGap: isMobile ? 40 : 64,
+          gridTemplateColumns: '1fr',
+          rowGap: isMobile ? 40 : 72,
           alignItems: 'start',
         }}>
           {COMPARACOES.map((c, i) => (
