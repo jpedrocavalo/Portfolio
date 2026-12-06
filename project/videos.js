@@ -170,6 +170,23 @@ window.VIDEOS = [
     description: 'Edição e finalização para Capítulos Films.',
   },
   {
+    title: 'Pre Wedding',
+    year: '2026',
+    category: 'Pre Wedding Session',
+    streamId: 'f9cc938298d6e0fb48998c5840057db2',
+    youtubeId: 'Ipon4iQpWMQ',
+    thumbFrom: 'youtube',
+    poster: './capas/pre-wedding.jpg', // capa = o Depois do color
+    featured: false, // visível no "Ver tudo"
+    color: {
+      before: './color/Antes-Prewedding.jpg',
+      after:  './color/Depois-Prewedding.jpg',
+      nodes:  './color/Node-Prewedding.png',
+      breakdown: { streamId: '1b18f3dc959c98500a455e505e7ca060', youtubeId: 'z4NllQQOghs' },
+    },
+    description: 'Edição e finalização para Capítulos Films.',
+  },
+  {
     title: 'Prof. Gilberto',
     // Só no grid da home; no resto o título fica sem o sufixo.
     featuredTitle: 'Prof. Gilberto - Click Digital',

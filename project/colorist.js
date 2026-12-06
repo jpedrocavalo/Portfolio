@@ -42,6 +42,26 @@
    ════════════════════════════════════════════════════════════════ */
 window.COLORIST = [
   {
+    title: 'Pre Wedding',
+    year: '2026',
+    cover: './colorist/pre-wedding/capa.jpg',
+    transformations: [
+      { before: './color/Antes-Prewedding.jpg', after: './color/Depois-Prewedding.jpg' },
+    ],
+    photos: [
+      './colorist/pre-wedding/01.jpg',
+      './colorist/pre-wedding/02.jpg',
+      './colorist/pre-wedding/03.jpg',
+      './colorist/pre-wedding/04.jpg',
+      './colorist/pre-wedding/05.jpg',
+      './colorist/pre-wedding/06.jpg',
+      './colorist/pre-wedding/07.jpg',
+      './colorist/pre-wedding/08.jpg',
+      './colorist/pre-wedding/09.jpg',
+      './colorist/pre-wedding/10.jpg',
+    ],
+  },
+  {
     title: 'Making Of da Noiva - Júlia e Ícaro',
     year: '2026',
     cover: './colorist/makingof-julia/capa.jpg',
