@@ -173,8 +173,8 @@ window.VIDEOS = [
     title: 'Pre Wedding',
     year: '2026',
     category: 'Pre Wedding Session',
-    streamId: 'f9cc938298d6e0fb48998c5840057db2',
-    youtubeId: 'Ipon4iQpWMQ',
+    streamId: 'b26e4644111112201088fe5c91943f59',
+    youtubeId: 'EW81NXZxO7c',
     thumbFrom: 'youtube',
     poster: './capas/pre-wedding.jpg', // capa = o Depois do color
     featured: false, // visível no "Ver tudo"
