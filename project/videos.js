@@ -182,7 +182,7 @@ window.VIDEOS = [
       before: './color/Antes-Prewedding.jpg',
       after:  './color/Depois-Prewedding.jpg',
       nodes:  './color/Node-Prewedding.png',
-      breakdown: { streamId: '1b18f3dc959c98500a455e505e7ca060', youtubeId: 'z4NllQQOghs' },
+      breakdown: { streamId: 'b62bed2505529300c5cd26e2716f52df', youtubeId: 'Sydr_1pNoUg' },
     },
     description: 'Edição e finalização para Capítulos Films.',
   },
